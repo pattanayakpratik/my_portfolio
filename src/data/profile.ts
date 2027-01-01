@@ -11,7 +11,7 @@ export const profile = {
   email: "mr.pratikpattanayak@gmail.com",
   resume: "/Pratik_Pattanayak_Resume.pdf",
   summary:
-    "Backend Engineer and AWS-certified ML practitioner building scalable backend systems, analytical APIs, and production-grade Generative AI integrations with Python and JavaScript.",
+    "Junior Software Developer at Dirtcube Interactive, building backend systems, analytics dashboards, and Generative AI integrations with TypeScript, Python, and PostgreSQL.",
   socials: {
     github: "https://github.com/pattanayakpratik",
     linkedin: "https://www.linkedin.com/in/pattanayakpratik",
@@ -19,10 +19,11 @@ export const profile = {
   },
 } as const;
 
+/** The project count must match featuredProjects + otherProjects (checked in tests). */
 export const stats = [
   { value: "8.65", label: "B.Sc. IT CGPI" },
-  { value: "AWS", label: "Certified ML & AI" },
-  { value: "15+", label: "Open-source repos" },
+  { value: "AWS", label: "ML & AI training" },
+  { value: "15", label: "GitHub projects" },
 ] as const;
 
 /** Logos shown in the scrolling tech marquee (files live in /public/svg/tech). */
@@ -69,33 +70,37 @@ export interface Experience {
 
 export const experience: Experience[] = [
   {
-    role: "Backend Engineer",
+    role: "Junior Software Developer",
     company: "Dirtcube Interactive",
-    period: "Jun 2026 — Present",
+    period: "Jul 2026 — Present",
     current: true,
     points: [
       {
-        title: "Agentic AI & Campaign Automation",
-        text: "Engineered 'Blitz' and 'Radar' AI agents for autonomous market research, creative handoffs, and propose-then-confirm ad campaign generation across Meta, Google, and Reddit.",
+        title: "Analytics Dashboard",
+        text: "Designed and built most of the internal analytics dashboard for riff, a platform for making and playing AI-generated games. It covers growth, retention cohorts, funnels, revenue, and costs, using Next.js, TypeScript, and PostgreSQL.",
       },
       {
-        title: "Advanced Analytics & SQL Optimization",
-        text: "Optimized complex cohort analysis, WoW growth calculations, and API cost metrics by replacing iterative queries with highly efficient single-pass PostgreSQL statements.",
+        title: "SQL Performance & Caching",
+        text: "Moved heavy analytics into SQL-native aggregations and rollup tables with a dedicated database pool and a shared Redis cache, so long date ranges that used to time out now load reliably.",
       },
       {
-        title: "Next.js Admin & Studio Workflows",
-        text: "Built a comprehensive Next.js studio featuring capability-based RBAC, real-time polling dashboards, chat-driven scheduling, and cross-platform ad metrics summaries.",
+        title: "Push Notifications & Event Pipeline",
+        text: "Built most of the push notification engine, with segmented campaigns and automated engagement messages, and helped replace a third-party analytics tool with an in-house event pipeline across web, server, and mobile.",
       },
       {
-        title: "React Native Telemetry & Attribution",
-        text: "Architected a precise V8 analytics engine in Expo React Native, tracking tray sessions, feed impressions, referral attributions, and platform-specific share behaviors.",
+        title: "AI Marketing Studio",
+        text: "Contributed LLM agents that propose Meta, Google, and Reddit ad actions for a person to approve before anything goes live.",
       },
       {
-        title: "Push Notifications & Deep Linking",
-        text: "Implemented iOS notification service extensions and robust deep-linking to handle async cold-start taps flawlessly without UI flashes or dropped events.",
+        title: "Store Operations & Live 3D World",
+        text: "Built App Store and Google Play tooling for ratings, crash monitoring, review replies, and phased rollouts, plus a real-time Three.js world that shows live product activity.",
+      },
+      {
+        title: "Mobile App & Reliability",
+        text: "Instrumented analytics in the Expo / React Native app, added the iOS notification service extension and cold-start push routing, and set up role-based access control and Sentry error monitoring.",
       },
     ],
-    tags: ["Next.js", "React Native", "PostgreSQL", "AI Agents", "Meta API", "TypeScript", "Expo"],
+    tags: ["Next.js", "TypeScript", "PostgreSQL", "Redis", "React Native", "Expo", "Three.js", "AI Agents"],
   },
   {
     role: "Python & AI Developer",
@@ -145,8 +150,8 @@ export interface Certification {
 
 export const certifications: Certification[] = [
   {
-    title: "AWS Certified",
-    detail: "Fundamentals of Machine Learning and Artificial Intelligence",
+    title: "AWS Training & Certification",
+    detail: "Fundamentals of Machine Learning and Artificial Intelligence · Completion certificate, 2026",
     image: "/certifications/AIMLbyAWS.pdf"
   },
   { 
@@ -188,22 +193,32 @@ export interface FeaturedProject {
   };
 }
 
+/** Latest PyShare release. Change it here and every download link and label follows. */
+export const PYSHARE_VERSION = "v5.1.0";
+const pyshareDownloads = `https://github.com/pattanayakpratik/PyShare/releases/download/${PYSHARE_VERSION}`;
+export const pyshareLinks = {
+  portable: `${pyshareDownloads}/PyShare.exe`,
+  setup: `${pyshareDownloads}/PyShare-Setup-${PYSHARE_VERSION}.exe`,
+  universalZip: `${pyshareDownloads}/PyShare-${PYSHARE_VERSION}-Universal.zip`,
+  release: `https://github.com/pattanayakpratik/PyShare/releases/tag/${PYSHARE_VERSION}`,
+} as const;
+
 export const featuredProjects: FeaturedProject[] = [
   {
     title: "Cypher",
     tagline: "Holographic F.R.I.D.A.Y. Desktop HUD & Autonomous Voice Assistant",
     description:
-      "A futuristic desktop AI assistant featuring an animated multi-ring Arc Reactor HUD, real-time 32-band audio spectrum equalizer, telemetry gauges, and OS automation powered by Google Gemini 1.5 Flash.",
+      "A futuristic desktop AI assistant featuring an animated multi-ring Arc Reactor HUD, an animated 32-band voice visualizer, telemetry gauges, and OS automation powered by Google Gemini 2.5 Flash.",
     highlights: [
-      "Gemini 1.5 Flash as the primary reasoning engine with context management & semantic parsing",
-      "Agentic workflows for autonomous Gmail reading/sending (IMAP/SMTP) and WhatsApp dispatch",
+      "Gemini 2.5 Flash as the main model with saved chat memory, and automatic fallback to LLaMA 3.3 70B on Groq",
+      "Voice-driven Gmail reading and sending (IMAP/SMTP) and WhatsApp messages",
       "Sci-fi PyQt5 holographic HUD with 4 reactive operational states & Arc Reactor",
       "Built-in Holographic Credentials Vault with live Google AI Studio connection test",
     ],
     image: "cypher",
     repo: "https://github.com/pattanayakpratik/Cypher-AI",
     showcaseUrl: "/projects/cypher",
-    tags: ["Python", "Gemini 1.5", "PyQt5", "Edge-TTS", "Standalone EXE", "Automation"],
+    tags: ["Python", "Gemini", "Groq", "PyQt5", "Edge-TTS", "Standalone EXE", "Automation"],
     downloadUrl: "https://github.com/pattanayakpratik/Cypher-AI/releases/latest/download/Cypher-AI.exe",
     releaseUrl: "https://github.com/pattanayakpratik/Cypher-AI/releases/latest",
     fileSize: "176 MB",
@@ -229,7 +244,7 @@ export const featuredProjects: FeaturedProject[] = [
         label: "Processing",
         shortTag: "PROCESSING",
         stateColor: "#38bdf8",
-        caption: "Electric-blue vortex hyperspeed core rotation with accelerated energy arcs while Google Gemini 1.5 Flash synthesizes contextual responses.",
+        caption: "Electric-blue vortex hyperspeed core rotation with accelerated energy arcs while Google Gemini 2.5 Flash synthesizes contextual responses.",
         src: "/projects/cypher/cypher_gui_processing.png",
       },
       {
@@ -237,7 +252,7 @@ export const featuredProjects: FeaturedProject[] = [
         label: "Vocalizing",
         shortTag: "SPEAKING",
         stateColor: "#f43f5e",
-        caption: "Neon-magenta HUD color transition, harmonic core vocal pulse, and real-time 32-band audio spectrum frequency response with decaying peak caps.",
+        caption: "Neon-magenta HUD color transition, harmonic core vocal pulse, and an animated 32-band voice visualizer with decaying peak caps.",
         src: "/projects/cypher/cypher_gui_speaking.png",
       },
       {
@@ -259,8 +274,8 @@ export const featuredProjects: FeaturedProject[] = [
           icon: "reactor",
         },
         {
-          title: "32-Band Audio Equalizer",
-          desc: "Harmonic frequency spectrum visualizer with dynamic wave dynamics and floating white peak caps.",
+          title: "32-Band Voice Visualizer",
+          desc: "Animated bars that change with each assistant state, with floating white peak caps that decay smoothly.",
           icon: "audio",
         },
         {
@@ -287,8 +302,9 @@ export const featuredProjects: FeaturedProject[] = [
     description:
       "A modern, ultra-fast cross-platform file transfer, LAN quick chat, and universal clipboard hub. Effortlessly share files, photos, media, and text between PC, Mac, iPhone, Android, and Tablets with zero configuration via WebRTC P2P or offline local Wi-Fi.",
     highlights: [
-      "v4.9.3 Release: LAN Quick Chat (30-msg rolling buffer, Ctrl+V image paste, inline file previews & unread badges)",
-      "Knock-to-Join guest authentication flow with branded approve/decline host modals",
+      "New in v5.1: share any file or folder from the Windows right-click menu, sent from where it is without making a copy",
+      "Quick Chat between devices, plus cancellable transfers with live progress, speed, and time left",
+      "Knock-to-Join: guests ask to join and the host approves or declines, with no PIN typing",
       "Active Peer Inspector with masked IPs, custom device nicknames, and 1-click session revocation",
       "HTTP 206 Partial Content byte-range streaming for seekable media & recursive folder preservation",
       "Official Inno Setup Installer (with AppMutex), Standalone Portable EXE, and Universal ZIP",
@@ -299,10 +315,10 @@ export const featuredProjects: FeaturedProject[] = [
     showcaseUrl: "/projects/pyshare",
     liveUrl: "https://pyshare.vercel.app",
     tags: ["WebRTC", "Python", "P2P", "Fast Transfer", "Standalone EXE", "Sockets", "Vercel"],
-    version: "v4.9.3",
-    downloadUrl: "https://github.com/pattanayakpratik/PyShare/releases/download/v4.9.3/PyShare.exe",
-    releaseUrl: "https://github.com/pattanayakpratik/PyShare/releases/tag/v4.9.3",
-    fileSize: "v4.9.3 Installer & Portable EXE",
+    version: PYSHARE_VERSION,
+    downloadUrl: pyshareLinks.portable,
+    releaseUrl: pyshareLinks.release,
+    fileSize: `${PYSHARE_VERSION} Installer & Portable EXE`,
     screenshots: [
       {
         id: "desktop_host",
@@ -357,7 +373,7 @@ export const featuredProjects: FeaturedProject[] = [
         label: "PIN Keypad & Rate Limiter",
         shortTag: "SECURITY PIN",
         stateColor: "#f43f5e",
-        caption: "Touch-friendly PIN keypad authentication with v4.9.3 thread-safe brute-force rate-limiting and 30-second lockout timer.",
+        caption: "Touch-friendly PIN keypad authentication with a 30-second lockout after 5 wrong attempts.",
         src: "/projects/pyshare/client_login.png",
       },
       {
@@ -433,6 +449,8 @@ export interface MiniProject {
   repo: string;
   tags: string[];
   liveUrl?: string;
+  /** Button text for liveUrl; defaults to "Live". */
+  liveLabel?: string;
   apkUrl?: string;
   badge?: string;
 }
@@ -450,7 +468,7 @@ export const otherProjects: MiniProject[] = [
   {
     title: "Smart Campus & Multi-Tenant Attendance",
     description:
-      "Enterprise attendance and timetable management platform with dynamic QR code projection, GPS geofencing radius validation, fixed weekly timetable matrix, Supabase RLS security, and Flutter Android APK release.",
+      "Attendance and timetable management platform with dynamic QR code projection, GPS geofencing radius validation, a fixed weekly timetable, per-institute data isolation, and a Flutter Android app.",
     repo: "https://github.com/pattanayakpratik/attendance_project",
     liveUrl: "https://smartcampus-attendance.vercel.app",
     apkUrl: "https://github.com/pattanayakpratik/attendance_project/releases/download/v1.0.0/smart-campus-attendance-v1.0.0.apk",
@@ -458,30 +476,48 @@ export const otherProjects: MiniProject[] = [
     tags: ["Next.js", "Flutter", "Flask", "Supabase", "PostgreSQL", "Mobile"],
   },
   {
+    title: "QueryForge",
+    description:
+      "Text-to-SQL engine that turns plain-English questions into safe, read-only SQL and charts. A SQLGlot firewall blocks unsafe queries, an EXPLAIN check stops expensive ones, and failed queries are repaired automatically in up to 3 attempts.",
+    repo: "https://github.com/pattanayakpratik/QueryForge",
+    badge: "AI & SQL",
+    tags: ["FastAPI", "LLM", "RAG", "PostgreSQL", "Next.js", "Docker"],
+  },
+  {
+    title: "PyOutbox",
+    description:
+      "Python CLI and library, published on PyPI, for sending single or bulk emails, reading and replying to mail, and managing drafts across Gmail, Outlook, Yahoo, Zoho, iCloud, and custom SMTP/IMAP servers.",
+    repo: "https://github.com/pattanayakpratik/pyoutbox",
+    liveUrl: "https://pypi.org/project/pyoutbox/",
+    liveLabel: "PyPI",
+    badge: "ON PYPI",
+    tags: ["Python", "CLI", "Automation", "SQLite"],
+  },
+  {
     title: "AI Transaction Processor",
     description:
-      "Backend API that ingests CSVs, processes them asynchronously via a job queue, and uses an LLM to classify transactions and flag anomalies.",
+      "Django REST API that takes a CSV of transactions, cleans and processes it in a Celery queue, flags anomalies with statistical rules, and uses Gemini to classify and summarise the results.",
     repo: "https://github.com/pattanayakpratik/AI-Transaction-Processing-assignment-task",
-    tags: ["Python", "LLM", "Job Queue"],
+    tags: ["Django", "Celery", "Redis", "PostgreSQL", "Gemini", "Docker"],
   },
   {
     title: "Dynamic PDF Generator",
     description:
-      "Automated PDF engine that converts dynamic JSON data into professional reports instantly.",
+      "Flask app for creating and editing report templates, then filling them with JSON data and exporting PDFs with ReportLab.",
     repo: "https://github.com/pattanayakpratik/Dynamic-PDF-Template-Generation-Module",
-    tags: ["Python", "Automation"],
+    tags: ["Python", "Flask", "SQLite", "ReportLab"],
   },
   {
     title: "Vibe Matcher",
     description:
-      "AI-powered prototype that recommends fashion items by matching the 'vibe' described in natural language.",
+      "Prototype that recommends fashion items from a described 'vibe', using OpenAI text embeddings and cosine similarity.",
     repo: "https://github.com/pattanayakpratik/vibe_matcher",
-    tags: ["AI", "NLP", "Jupyter"],
+    tags: ["AI", "OpenAI", "NLP", "Jupyter"],
   },
   {
     title: "Binance Futures Bot",
     description:
-      "Command-line trading bot that places and manages orders on the Binance Futures Testnet.",
+      "Command-line bot for the Binance Futures Testnet with market, limit, simulated OCO, TWAP, and grid orders.",
     repo: "https://github.com/pattanayakpratik/pratik_pattanayak_binance_bot",
     tags: ["Python", "REST API", "CLI"],
   },
@@ -495,39 +531,32 @@ export const otherProjects: MiniProject[] = [
   {
     title: "CTS Digital Score Card",
     description:
-      "Flutter app digitizing the Clean Train Station inspection process with coach-wise scoring, inspector remarks, and structured reporting.",
+      "Flutter app that digitises the Clean Train Station inspection form, with coach-wise cleanliness scores, remarks, and a summary screen.",
     repo: "https://github.com/pattanayakpratik/cts_digital_score_card",
     badge: "MOBILE APP",
-    tags: ["Flutter", "Dart", "Mobile", "Clean Architecture"],
+    tags: ["Flutter", "Dart", "Mobile", "Provider"],
   },
   {
     title: "Flodo Task Manager",
     description:
-      "Production-grade task management mobile application built with Flutter, demonstrating clean architecture, predictable state management, and an intuitive UI.",
+      "Task manager with a Flutter app and a FastAPI + SQLite backend. Supports drag-and-drop priority, tasks blocked by other tasks, and draft recovery.",
     repo: "https://github.com/pattanayakpratik/task_manager_flodo",
     badge: "FLUTTER",
-    tags: ["Flutter", "Dart", "Mobile", "State Management"],
+    tags: ["Flutter", "FastAPI", "SQLite", "Mobile"],
   },
   {
     title: "PrimeTrade Quant Analytics",
     description:
-      "Data science and quantitative research pipeline exploring relationships between trader execution performance and market sentiment to optimize algorithmic strategy returns.",
+      "Data analysis of how Bitcoin market sentiment (the Fear & Greed Index) relates to trader profit, volume, and trade size, using Hyperliquid trading data.",
     repo: "https://github.com/pattanayakpratik/primetrade-data-science-task",
-    badge: "QUANT & DS",
-    tags: ["Python", "Pandas", "Scikit-Learn", "Data Science"],
+    badge: "DATA ANALYSIS",
+    tags: ["Python", "Pandas", "Seaborn", "Data Science"],
   },
   {
     title: "Race AI Task Manager",
     description:
-      "Scalable multi-user asynchronous task orchestration backend API supporting concurrent job scheduling, user authentication, and task lifecycle tracking.",
+      "Multi-user task manager built with Django and MySQL: projects, task assignment, comments, and a personal dashboard with an overdue filter.",
     repo: "https://github.com/pattanayakpratik/Race_Ai_Assignment_TaskManager",
-    tags: ["Python", "FastAPI", "Job Queue", "REST API"],
-  },
-  {
-    title: "Amazon Marketplace UI",
-    description:
-      "Responsive front-end clone of the Amazon marketplace featuring product grids, multi-tier navigation menus, and cart preview interactions.",
-    repo: "https://github.com/pattanayakpratik/amazon-clone-website",
-    tags: ["HTML5", "CSS3", "JavaScript", "Responsive UI"],
+    tags: ["Python", "Django", "MySQL", "Docker"],
   },
 ];
