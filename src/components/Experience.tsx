@@ -74,7 +74,7 @@ export default function Experience() {
           {/* Education Card */}
           <div className="card rounded-[2.5rem] p-6 sm:p-8" data-reveal="">
             <div className="flex items-center gap-3 mb-5">
-              <div className="size-10 rounded-full bg-[var(--sec)]/10 text-[var(--sec)] flex items-center justify-center border border-[var(--sec)]/20 shadow-xs">
+              <div className="size-10 rounded-full bg-sec/10 text-[var(--sec)] flex items-center justify-center border border-sec/20 shadow-xs">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 24 24"
@@ -117,7 +117,7 @@ export default function Experience() {
             style={{ ["--reveal-delay" as string]: "120ms" }}
           >
             <div className="flex items-center gap-3 mb-5">
-              <div className="size-10 rounded-full bg-[var(--sec)]/10 text-[var(--sec)] flex items-center justify-center border border-[var(--sec)]/20 shadow-xs">
+              <div className="size-10 rounded-full bg-sec/10 text-[var(--sec)] flex items-center justify-center border border-sec/20 shadow-xs">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 24 24"
@@ -156,7 +156,7 @@ export default function Experience() {
                       href={c.image}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="self-start sm:self-auto shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium text-[var(--sec)] bg-[var(--sec)]/10 hover:bg-[var(--sec)]/20 border border-[var(--sec)]/30 hover:border-[var(--sec)]/50 transition-colors"
+                      className="self-start sm:self-auto shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium text-[var(--sec)] bg-sec/10 hover:bg-sec/20 border border-sec/30 hover:border-sec/50 transition-colors"
                       title={`Open ${c.title} certificate PDF`}
                     >
                       <span>PDF</span>

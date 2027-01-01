@@ -6,7 +6,7 @@ import { showToast } from "./Toast";
 import { AlertCircle, Mail, MapPin, Copy, Check, Send } from "lucide-react";
 
 const inputCls =
-  "w-full px-5 py-3.5 bg-[var(--input-bg)] text-[var(--white)] placeholder:text-[var(--white-icon)]/60 border border-[var(--card-border)] rounded-2xl focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50 transition-all duration-200 text-sm shadow-inner backdrop-blur-xl";
+  "w-full px-5 py-3.5 bg-[var(--input-bg)] text-[var(--white)] placeholder:text-white-icon/90 border border-[var(--card-border)] rounded-2xl focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50 transition-all duration-200 text-sm shadow-inner backdrop-blur-xl";
 
 export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -90,13 +90,14 @@ export default function Contact() {
                     className="flex items-center gap-3.5 min-w-0 flex-grow"
                     title="Send email via default mail client"
                   >
-                    <div className="size-10 rounded-xl bg-[var(--sec)]/10 text-[var(--sec)] flex items-center justify-center shrink-0 border border-[var(--sec)]/20">
+                    <div className="size-10 rounded-xl bg-sec/10 text-[var(--sec)] flex items-center justify-center shrink-0 border border-sec/20">
                       <Mail className="size-5" />
                     </div>
                     <div className="min-w-0">
                       <span className="block text-[11px] uppercase tracking-wider font-mono text-[var(--white-icon)]">Direct Email</span>
-                      <span className="block text-sm md:text-base text-[var(--white)] font-medium truncate group-hover:text-[var(--sec)] transition-colors">
-                        {profile.email}
+                      <span className="block text-sm md:text-base text-[var(--white)] font-medium [overflow-wrap:anywhere] group-hover:text-[var(--sec)] transition-colors">
+                        {profile.email.split("@")[0]}
+                        <wbr />@{profile.email.split("@")[1]}
                       </span>
                     </div>
                   </a>
@@ -107,10 +108,10 @@ export default function Contact() {
                     onClick={handleCopyEmail}
                     aria-label="Copy email address"
                     title="Copy email to clipboard"
-                    className="shrink-0 p-2.5 rounded-full border border-[var(--white-icon-tr)] bg-[var(--glass-btn-bg)] hover:bg-[var(--card-hover-bg)] hover:border-[var(--sec)]/50 text-[var(--white-icon)] hover:text-[var(--sec)] backdrop-blur-md transition cursor-pointer"
+                    className="shrink-0 p-2.5 rounded-full border border-[var(--white-icon-tr)] bg-[var(--glass-btn-bg)] hover:bg-[var(--card-hover-bg)] hover:border-sec/50 text-[var(--white-icon)] hover:text-[var(--sec)] backdrop-blur-md transition cursor-pointer"
                   >
                     {copied ? (
-                      <span className="flex items-center gap-1 text-xs text-emerald-400 font-medium">
+                      <span className="flex items-center gap-1 text-xs text-emerald-700 dark:text-emerald-400 font-medium">
                         <Check className="size-4" />
                         Copied
                       </span>
@@ -122,7 +123,7 @@ export default function Contact() {
 
                 {/* Location Card */}
                 <div className="card rounded-2xl flex items-center gap-3.5 p-4">
-                  <div className="size-10 rounded-xl bg-[var(--sec)]/10 text-[var(--sec)] flex items-center justify-center shrink-0 border border-[var(--sec)]/20">
+                  <div className="size-10 rounded-xl bg-sec/10 text-[var(--sec)] flex items-center justify-center shrink-0 border border-sec/20">
                     <MapPin className="size-5" />
                   </div>
                   <div>
@@ -197,10 +198,10 @@ export default function Contact() {
                   {errorMessage && (
                     <div
                       role="alert"
-                      className="p-3.5 rounded-2xl border border-red-500/30 bg-red-500/10 text-red-200 text-xs sm:text-sm flex items-center justify-between gap-3"
+                      className="p-3.5 rounded-2xl border border-red-500/30 bg-red-500/10 text-red-800 dark:text-red-200 text-xs sm:text-sm flex items-center justify-between gap-3"
                     >
                       <span className="flex items-center gap-2">
-                        <AlertCircle className="size-4 shrink-0 text-red-400" />
+                        <AlertCircle className="size-4 shrink-0 text-red-600 dark:text-red-400" />
                         {errorMessage}
                       </span>
                       <a
@@ -216,7 +217,7 @@ export default function Contact() {
                     id="contact-submit"
                     type="submit"
                     disabled={isSubmitting}
-                    className="group inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-bold text-sm sm:text-base text-slate-950 bg-gradient-to-r from-[#00F2FE] to-[#06B6D4] hover:shadow-[0_0_25px_rgba(0,242,254,0.4)] hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-60 disabled:cursor-wait cursor-pointer shadow-md"
+                    className="group inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-bold text-sm sm:text-base text-white bg-gradient-to-r from-cyan-700 to-blue-600 hover:from-cyan-600 hover:to-blue-500 hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-60 disabled:cursor-wait cursor-pointer shadow-md"
                   >
                     <span>{isSubmitting ? "Sending…" : "Send message"}</span>
                     <Send className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -228,7 +229,7 @@ export default function Contact() {
                   role="status"
                   className="card rounded-[2rem] p-8 flex flex-col items-center justify-center text-center gap-4 text-[var(--white)] animate-in fade-in duration-200 h-full"
                 >
-                  <div className="size-14 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center border border-emerald-500/30">
+                  <div className="size-14 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 flex items-center justify-center border border-emerald-500/30">
                     <Check className="size-7" />
                   </div>
                   <div>
@@ -240,7 +241,7 @@ export default function Contact() {
                   <button
                     type="button"
                     onClick={() => setIsSubmitted(false)}
-                    className="mt-2 px-5 py-2 rounded-full border border-[var(--sec)]/30 text-xs font-mono text-[var(--sec)] hover:bg-[var(--sec)]/15 font-semibold cursor-pointer transition-colors"
+                    className="mt-2 px-5 py-2 rounded-full border border-sec/30 text-xs font-mono text-[var(--sec)] hover:bg-sec/15 font-semibold cursor-pointer transition-colors"
                   >
                     Send another message →
                   </button>
