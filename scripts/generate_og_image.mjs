@@ -131,12 +131,12 @@ const svg = `
         <text x="96" y="19" class="font-sans" font-size="11" font-weight="500" fill="#64748B">B.Sc. IT</text>
       </g>
 
-      <!-- Chip 2: AWS Certified -->
+      <!-- Chip 2: AWS Training -->
       <g transform="translate(156, 0)">
         <rect x="0" y="0" width="186" height="28" rx="14" fill="rgba(255, 255, 255, 0.05)" stroke="rgba(255, 255, 255, 0.12)" stroke-width="1" />
         <!-- Cloud SVG -->
         <path d="M 16 18 a 3.5 3.5 0 0 1 0 -7 a 5 5 0 0 1 9.5 -1.5 a 4 4 0 0 1 3.5 4.5 a 3.5 3.5 0 0 1 -1 7 z" fill="#38BDF8" />
-        <text x="34" y="19" class="font-sans" font-size="12" font-weight="700" fill="#F8FAFC">AWS Certified</text>
+        <text x="34" y="19" class="font-sans" font-size="12" font-weight="700" fill="#F8FAFC">AWS Training</text>
         <text x="122" y="19" class="font-sans" font-size="11" font-weight="500" fill="#64748B">ML &amp; AI</text>
       </g>
 
@@ -145,8 +145,8 @@ const svg = `
         <rect x="0" y="0" width="160" height="28" rx="14" fill="rgba(255, 255, 255, 0.05)" stroke="rgba(255, 255, 255, 0.12)" stroke-width="1" />
         <!-- Lightning SVG -->
         <path d="M 18 5 L 12 15 L 17 15 L 14 23 L 22 12 L 17 12 Z" fill="#F59E0B" />
-        <text x="28" y="19" class="font-sans" font-size="12" font-weight="700" fill="#F8FAFC">15+ Repos</text>
-        <text x="96" y="19" class="font-sans" font-size="11" font-weight="500" fill="#64748B">Shipped</text>
+        <text x="28" y="19" class="font-sans" font-size="12" font-weight="700" fill="#F8FAFC">15 Projects</text>
+        <text x="96" y="19" class="font-sans" font-size="11" font-weight="500" fill="#64748B">GitHub</text>
       </g>
     </g>
   </g>
@@ -208,7 +208,7 @@ const svg = `
       <rect x="18" y="134" width="308" height="34" rx="8" fill="rgba(168, 85, 247, 0.08)" stroke="rgba(168, 85, 247, 0.2)" stroke-width="1" />
       <!-- Soundwave / Mic Icon -->
       <path d="M 33 144 a 2 2 0 0 1 2 2 v 4 a 2 2 0 0 1 -4 0 v -4 a 2 2 0 0 1 2 -2 z M 28 149 a 5 5 0 0 0 10 0 M 33 154 v 4" fill="none" stroke="#C084FC" stroke-width="1.4" stroke-linecap="round" />
-      <text x="44" y="156" class="font-mono" font-size="12" font-weight="700" fill="#E879F9">Gemini 1.5 Flash · Windows EXE</text>
+      <text x="44" y="156" class="font-mono" font-size="12" font-weight="700" fill="#E879F9">Gemini 2.5 Flash · Windows EXE</text>
     </g>
 
     <!-- CARD 3: PulseEngine (Blue/Teal Accent) -->
@@ -226,10 +226,10 @@ const svg = `
 
       <!-- Description -->
       <text x="18" y="92" class="font-sans" font-size="13" font-weight="400" fill="#94A3B8">
-        Event-driven analytics stream pipeline
+        Event-driven notification engine
       </text>
       <text x="18" y="110" class="font-sans" font-size="13" font-weight="400" fill="#94A3B8">
-        with robust Transactional Outbox pattern.
+        with a Transactional Outbox pattern.
       </text>
 
       <!-- Metric Footer Box -->

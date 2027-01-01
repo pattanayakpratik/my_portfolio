@@ -13,7 +13,7 @@
 :root {
   /* 🏙️ Living Flow Liquid Quartz Light Theme: Deep 3D Elevation & Defined Boundaries */
   --background: #EEF2F6; /* Soft porcelain slate canvas providing true contrast against floating cards */
-  --sec: #2563EB; /* Vibrant Electric / Sky Blue */
+  --sec: #1D4ED8; /* Electric Blue, dark enough to stay readable on tinted badges */
   --accent: #059669; /* Soft Mint Accent */
   --white: rgba(15, 23, 42, 0.95); /* Deep Ink Slate: #0F172A at 95% opacity */
   --white-icon: #475569; /* Muted Blue Slate: #475569 */
@@ -67,7 +67,7 @@ html.dark {
   --card-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.7), inset 0 1px 1px 0 rgba(255, 255, 255, 0.12);
   --project-media-bg: rgba(255, 255, 255, 0.02);
   --nav-bg: rgba(6, 10, 20, 0.75);
-  --nav-bg-scrolled: rgba(6, 10, 20, 0.88);
+  --nav-bg-scrolled: rgba(6, 10, 20, 0.96);
   --nav-border: rgba(255, 255, 255, 0.09);
   --nav-border-scrolled: rgba(255, 255, 255, 0.16);
   --nav-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.7), inset 0 1px 1px 0 rgba(255, 255, 255, 0.15);
@@ -230,8 +230,8 @@ html.dark .ambient {
   opacity: 0;
   transform: translateY(16px);
   transition:
-    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
@@ -531,9 +531,15 @@ html.dark nav a.active {
     transform: none;
     transition: none;
   }
+  /* Hero items start hidden and rely on their animation to appear */
+  .hero-in {
+    opacity: 1;
+    transform: none;
+  }
   .ambient-orb,
   .animate-scroll,
   .hero-in,
+  .animate-in,
   .animate-terminal-fade {
     animation: none !important;
   }

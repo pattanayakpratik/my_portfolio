@@ -75,3 +75,41 @@ test("App Router routes exist for main, cypher, and pyshare showcases", () => {
     assert.ok(fs.existsSync(r), `Missing App Router page: ${r}`);
   }
 });
+
+test("Project lookups in components match an entry in profile.ts", () => {
+  const profile = fs.readFileSync(path.join(ROOT, "src", "data", "profile.ts"), "utf-8");
+  for (const file of ["CypherShowcase.tsx", "PyShareShowcase.tsx"]) {
+    const source = fs.readFileSync(path.join(ROOT, "src", "components", file), "utf-8");
+    const lookup = source.match(/featuredProjects\.find\(\(p\) => p\.(\w+) === "([^"]+)"\)/);
+    assert.ok(lookup, `${file} must look up its project in featuredProjects`);
+    assert.ok(
+      profile.includes(`${lookup[1]}: "${lookup[2]}"`),
+      `${file} looks for ${lookup[1]} "${lookup[2]}", which is not in profile.ts`
+    );
+  }
+});
+
+test("Hero content stays visible when animations are turned off", () => {
+  const css = fs.readFileSync(path.join(ROOT, "src", "app", "globals.css"), "utf-8");
+  const reducedMotion = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
+  assert.match(reducedMotion, /\.hero-in \{\s*opacity: 1;/);
+});
+
+test("Sitemap lists every public page", () => {
+  const sitemap = fs.readFileSync(path.join(ROOT, "public", "sitemap.xml"), "utf-8");
+  for (const route of ["/", "/notes", "/projects/cypher", "/projects/pyshare"]) {
+    assert.ok(
+      sitemap.includes(`<loc>https://pattanayakpratik.vercel.app${route}</loc>`),
+      `sitemap.xml is missing ${route}`
+    );
+  }
+});
+
+test("No Tailwind opacity modifiers on raw CSS variables (v3 drops them silently)", () => {
+  const src = path.join(ROOT, "src");
+  const offenders = fs
+    .readdirSync(src, { recursive: true })
+    .filter((file) => file.endsWith(".tsx"))
+    .filter((file) => /-\[var\(--[\w-]+\)\]\/\d/.test(fs.readFileSync(path.join(src, file), "utf-8")));
+  assert.deepEqual(offenders, [], "Use named colours such as bg-sec/15 instead");
+});

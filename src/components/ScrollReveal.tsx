@@ -15,7 +15,7 @@ export default function ScrollReveal() {
           }
         });
       },
-      { threshold: 0.05, rootMargin: "50px 0px 50px 0px" }
+      { threshold: 0.05, rootMargin: "200px 0px 200px 0px" }
     );
 
     const observePending = () => {
@@ -25,7 +25,7 @@ export default function ScrollReveal() {
       elements.forEach((el) => {
         const rect = el.getBoundingClientRect();
         // If element is already in or above the visible viewport, reveal immediately
-        if (rect.top < window.innerHeight && rect.bottom > 0) {
+        if (rect.top < window.innerHeight + 200 && rect.bottom > 0) {
           el.classList.add("is-visible");
         } else {
           io.observe(el);

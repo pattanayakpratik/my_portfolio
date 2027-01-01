@@ -13,7 +13,7 @@ export default function CypherArchitecture() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="p-6 rounded-2xl border border-[var(--white-icon-tr)] bg-[var(--card-bg)] flex flex-col gap-3">
           <div className="flex items-center gap-3">
-            <span className="size-10 rounded-xl bg-[var(--sec)]/15 border border-[var(--sec)]/30 flex items-center justify-center text-[var(--sec)]">
+            <span className="size-10 rounded-xl bg-sec/15 border border-sec/30 flex items-center justify-center text-[var(--sec)]">
               <Atom className="size-5" />
             </span>
             <div>
@@ -35,20 +35,20 @@ export default function CypherArchitecture() {
 
         <div className="p-6 rounded-2xl border border-[var(--white-icon-tr)] bg-[var(--card-bg)] flex flex-col gap-3">
           <div className="flex items-center gap-3">
-            <span className="size-10 rounded-xl bg-pink-500/15 border border-pink-500/30 flex items-center justify-center text-pink-400">
+            <span className="size-10 rounded-xl bg-pink-500/15 border border-pink-500/30 flex items-center justify-center text-pink-700 dark:text-pink-400">
               <AudioWaveform className="size-5" />
             </span>
             <div>
               <h4 className="font-semibold text-base text-[var(--white)]">
-                32-Band Audio Spectrum Visualizer
+                32-Band Voice Visualizer
               </h4>
-              <span className="text-xs font-mono text-pink-400">
-                Harmonic Sine Wave Equalizer
+              <span className="text-xs font-mono text-pink-700 dark:text-pink-400">
+                Animated Sine Wave Bars
               </span>
             </div>
           </div>
           <p className="text-xs sm:text-sm text-[var(--white-icon)] leading-relaxed">
-            Real-time frequency visualizer with 32 symmetric frequency bands. Simulates natural
+            32 animated bars that change with each assistant state. Simulates natural
             vocal cadences using dynamic wave physics and floating white peak caps that realistically
             decay during speech synthesis.
           </p>
@@ -56,14 +56,14 @@ export default function CypherArchitecture() {
 
         <div className="p-6 rounded-2xl border border-[var(--white-icon-tr)] bg-[var(--card-bg)] flex flex-col gap-3">
           <div className="flex items-center gap-3">
-            <span className="size-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <span className="size-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-800 dark:text-emerald-400">
               <Gauge className="size-5" />
             </span>
             <div>
               <h4 className="font-semibold text-base text-[var(--white)]">
                 12-Segment LED Hardware Telemetry
               </h4>
-              <span className="text-xs font-mono text-emerald-400">
+              <span className="text-xs font-mono text-emerald-800 dark:text-emerald-400">
                 Real-Time psutil Diagnostic Gauges
               </span>
             </div>
@@ -78,14 +78,14 @@ export default function CypherArchitecture() {
 
         <div className="p-6 rounded-2xl border border-[var(--white-icon-tr)] bg-[var(--card-bg)] flex flex-col gap-3">
           <div className="flex items-center gap-3">
-            <span className="size-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+            <span className="size-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-700 dark:text-amber-400">
               <KeyRound className="size-5" />
             </span>
             <div>
               <h4 className="font-semibold text-base text-[var(--white)]">
                 Holographic Credentials Vault
               </h4>
-              <span className="text-xs font-mono text-amber-400">
+              <span className="text-xs font-mono text-amber-700 dark:text-amber-400">
                 Zero-Setup In-App Key Management
               </span>
             </div>

@@ -1,6 +1,6 @@
 export default function CypherQuickStart() {
   return (
-    <section className="mb-16 p-6 md:p-8 rounded-2xl border border-dashed border-[var(--sec)]/40 bg-[var(--sec)]/5">
+    <section className="mb-16 p-6 md:p-8 rounded-2xl border border-dashed border-sec/40 bg-sec/5">
       <div className="max-w-2xl">
         <h2 className="text-xs font-mono uppercase tracking-widest text-[var(--sec)] mb-1">
           Zero-Friction Setup

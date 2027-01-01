@@ -70,9 +70,14 @@ export default function Nav() {
   const pathname = usePathname();
   const navRef = useRef<HTMLElement | null>(null);
   const [activeTab, setActiveTab] = useState<string>("home");
+  const [isMac, setIsMac] = useState(false);
   const activeTabRef = useRef<string>("home");
   const isManualScrollingRef = useRef(false);
   const manualTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    setIsMac(/Mac|iPhone|iPad/.test(navigator.userAgent));
+  }, []);
 
   useEffect(() => {
     activeTabRef.current = activeTab;
@@ -244,22 +249,22 @@ export default function Nav() {
       <nav
         ref={navRef}
         id="main-nav"
-        className="fixed left-1/2 -translate-x-1/2 z-[100] md:top-6 md:bottom-auto bottom-0 w-full md:w-fit md:max-w-xl md:rounded-full max-md:rounded-t-2xl max-md:pb-[env(safe-area-inset-bottom,0px)] overflow-hidden"
+        className="fixed left-1/2 -translate-x-1/2 z-[100] md:top-6 md:bottom-auto bottom-0 w-full md:w-fit md:max-w-2xl md:rounded-full max-md:rounded-t-2xl max-md:pb-[env(safe-area-inset-bottom,0px)] overflow-hidden"
       >
         <div className="relative w-full flex justify-center items-center py-2 px-3 md:py-1.5 md:px-3.5">
-          <ul className="flex w-full md:w-auto justify-between md:justify-center items-center gap-1 md:gap-1.5">
+          <ul className="flex w-full md:w-auto justify-between md:justify-center items-center md:gap-1.5">
             {navItems.map((item) => {
               const isActive = activeTab === item.id;
               const isHashLink = item.href.startsWith("/#") || item.href.startsWith("#");
               return (
-                <li key={item.label} className="flex-1 md:flex-none">
+                <li key={item.label} className="flex-auto min-w-0 md:flex-none">
                   <Link
                     href={item.href}
                     scroll={isHashLink ? false : true}
                     aria-label={item.label}
                     aria-current={isActive ? "location" : undefined}
                     onClick={(e) => handleNavClick(e, item)}
-                    className={`flex flex-col md:flex-row items-center justify-center gap-1 md:gap-1.5 rounded-full px-3 md:px-3.5 py-1.5 transition-colors duration-150 text-[11px] md:text-xs relative group cursor-pointer ${
+                    className={`flex flex-col md:flex-row items-center justify-center gap-1 md:gap-1.5 rounded-full px-1.5 md:px-3.5 py-1.5 transition-colors duration-150 text-[10px] min-[380px]:text-[11px] md:text-xs relative group cursor-pointer ${
                       isActive
                         ? "active font-semibold text-slate-950 dark:text-white"
                         : "text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white hover:bg-slate-900/5 dark:hover:bg-white/[0.06] font-medium"
@@ -281,7 +286,8 @@ export default function Nav() {
 
             <li className="hidden md:block w-px h-3.5 bg-slate-200 dark:bg-white/10 mx-1.5" aria-hidden="true" />
 
-            <li className="flex-1 md:flex-none">
+            {/* Keyboard-first feature, so it only takes up space on larger screens */}
+            <li className="hidden md:block">
               <button
                 type="button"
                 onClick={openCommandMenu}
@@ -302,14 +308,13 @@ export default function Nav() {
                   <circle cx="11" cy="11" r="8" />
                   <path d="m21 21-4.3-4.3" />
                 </svg>
-                <span className="text-[10px] md:hidden font-medium">Search</span>
-                <kbd className="hidden md:inline-flex items-center text-[10px] font-mono font-medium px-1.5 py-0.5 rounded-full bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white">
-                  ⌘K
+                <kbd className="hidden md:inline-flex items-center whitespace-nowrap text-[10px] font-mono font-medium px-1.5 py-0.5 rounded-full bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white">
+                  {isMac ? "⌘K" : "Ctrl K"}
                 </kbd>
               </button>
             </li>
 
-            <li className="flex-1 md:flex-none flex items-center justify-center">
+            <li className="flex-auto min-w-0 md:flex-none flex items-center justify-center">
               <ThemeToggle showMobileLabel={true} className="w-full py-1 md:p-1 justify-center hover:bg-slate-900/5 dark:hover:bg-white/[0.06]" />
             </li>
           </ul>

@@ -2,6 +2,10 @@
 
 import LogoWall from "@/components/LogoWall";
 import SkillsList from "@/components/SkillsList";
+import Image from "next/image";
+import Link from "next/link";
+import cypherImg from "@/assets/projects/cypher.png";
+import pyshareImg from "@/assets/projects/pyshare.png";
 import { useState, useEffect, useRef } from "react";
 import { profile, stats } from "@/data/profile";
 import { showToast } from "./Toast";
@@ -26,6 +30,21 @@ const socials = [
     href: `mailto:${profile.email}`,
     label: "Email",
     path: "m18.73 5.41l-1.28 1L12 10.46L6.55 6.37l-1.28-1A2 2 0 0 0 2 7.05v11.59A1.36 1.36 0 0 0 3.36 20h3.19v-7.72L12 16.37l5.45-4.09V20h3.19A1.36 1.36 0 0 0 22 18.64V7.05a2 2 0 0 0-3.27-1.64",
+  },
+];
+
+const heroProjects = [
+  {
+    name: "PyShare",
+    detail: "P2P file transfer",
+    href: "/projects/pyshare",
+    image: pyshareImg,
+  },
+  {
+    name: "Cypher",
+    detail: "AI desktop assistant",
+    href: "/projects/cypher",
+    image: cypherImg,
   },
 ];
 
@@ -131,7 +150,7 @@ function StatCounter({ targetValue, label }: { targetValue: string; label: strin
           }
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.3 },
     );
 
     observer.observe(el);
@@ -144,108 +163,163 @@ function StatCounter({ targetValue, label }: { targetValue: string; label: strin
       <dd className="text-3xl sm:text-4xl font-bold font-mono tracking-tight text-slate-900 dark:text-white">
         {displayValue}
       </dd>
-      <dd className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-mono tracking-wide">{label}</dd>
+      <dd className="text-xs sm:text-sm text-[var(--white-icon)] font-mono tracking-wide">
+        {label}
+      </dd>
     </div>
   );
 }
 
 export default function Home() {
   return (
-    <section className="text-[var(--white)] pt-28 sm:pt-36 md:pt-40 pb-16" id="home">
+    <section className="text-[var(--white)] pt-14 sm:pt-24 md:pt-36 pb-16" id="home">
       <div className="max-w-6xl mx-auto space-y-14">
         {/* Open Breathing Hero Stage */}
-        <div className="relative text-left space-y-8">
-          {/* Top Status & Location Badges */}
-          <div className="flex flex-wrap items-center gap-3 hero-in" style={{ ["--d" as string]: "0ms" }}>
-            <span className="inline-flex items-center gap-2.5 text-xs font-medium text-[var(--white)] border border-[var(--card-border)] bg-[var(--component-bg)] backdrop-blur-xl rounded-full px-4 py-1.5 shadow-xs">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75 animate-ping" />
-                <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+        <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_360px] xl:gap-12 xl:items-center">
+          <div className="relative text-left space-y-8">
+            {/* Top Status & Location Badges */}
+            <div
+              className="flex flex-wrap items-center gap-3 hero-in"
+              style={{ ["--d" as string]: "0ms" }}
+            >
+              <span className="inline-flex items-center gap-2.5 text-xs font-medium text-[var(--white)] border border-[var(--card-border)] bg-[var(--component-bg)] backdrop-blur-xl rounded-full px-4 py-1.5 shadow-xs">
+                <span className="relative flex size-2">
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75 animate-ping" />
+                  <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+                </span>
+                <span>Available for Backend &amp; AI Engineering</span>
               </span>
-              <span>Available for Backend &amp; AI Engineering</span>
-            </span>
 
-            <LiveTimeBadge location={profile.location} />
+              <LiveTimeBadge location={profile.location} />
+            </div>
+
+            {/* Headline & Narrative Lead */}
+            <div className="space-y-5 max-w-4xl">
+              <p
+                className="text-xl sm:text-2xl font-semibold text-[var(--white)] hero-in"
+                style={{ ["--d" as string]: "40ms" }}
+              >
+                Hi, I&apos;m {profile.name}
+              </p>
+              <h1
+                className="text-5xl sm:text-7xl md:text-8xl font-black tracking-tight leading-[1.05] hero-in text-slate-900 dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-b dark:from-white dark:via-white/95 dark:to-slate-400"
+                style={{ ["--d" as string]: "80ms" }}
+              >
+                Backend &amp; AI <br className="hidden sm:inline" />
+                Engineer
+              </h1>
+              <p
+                className="text-lg sm:text-xl md:text-2xl text-slate-600 dark:text-slate-400 font-normal leading-relaxed max-w-2xl hero-in"
+                style={{ ["--d" as string]: "160ms" }}
+              >
+                Architecting high-throughput distributed systems, analytical APIs, and
+                production-grade{" "}
+                <span className="text-cyan-700 dark:text-cyan-400 font-medium">Generative AI</span>{" "}
+                workflows with Python.
+              </p>
+            </div>
+
+            {/* Socials & Resume CTA */}
+            <div
+              className="flex flex-wrap items-center gap-3 pt-2 hero-in"
+              style={{ ["--d" as string]: "240ms" }}
+            >
+              {/* Resume Button */}
+              <a
+                id="download-resume"
+                href={profile.resume}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => showToast("Opening Resume PDF...", "file")}
+                aria-label="View and download resume (PDF)"
+                className="resume-btn group relative inline-flex items-center justify-center gap-2.5 h-12 px-7 rounded-full font-medium text-sm sm:text-base text-white bg-gradient-to-r from-cyan-700 to-blue-600 hover:from-cyan-600 hover:to-blue-500 shadow-[0_0_25px_rgba(6,182,212,0.25)] hover:shadow-[0_0_35px_rgba(6,182,212,0.45)] hover:scale-[1.02] transition-all duration-300 cursor-pointer"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="size-4.5 transition-transform duration-200 group-hover:translate-y-0.5"
+                >
+                  <path d="M13 10H18L12 16L6 10H11V3H13V10ZM4 19H20V12H22V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V12H4V19Z" />
+                </svg>
+                <span>Resume</span>
+              </a>
+
+              <a
+                href="#projects"
+                className="inline-flex items-center justify-center h-12 px-6 rounded-full font-medium text-sm sm:text-base text-[var(--white)] border border-[var(--card-border)] hover:border-sec/50 bg-[var(--component-bg)] hover:bg-[var(--card-hover-bg)] hover:text-[var(--sec)] transition duration-200 shadow-xs backdrop-blur-xl"
+              >
+                View projects
+              </a>
+
+              {/* Social Links */}
+              <div className="flex items-center gap-2">
+                {socials.map((s) => (
+                  <a
+                    key={s.label}
+                    target={s.href.startsWith("mailto:") ? undefined : "_blank"}
+                    rel={s.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                    href={s.href}
+                    aria-label={s.label}
+                    title={s.label}
+                    className="size-12 flex items-center justify-center text-[var(--white-icon)] hover:text-[var(--sec)] transition duration-200 border border-[var(--card-border)] hover:border-sec/40 rounded-full bg-[var(--component-bg)] hover:bg-[var(--card-hover-bg)] hover:-translate-y-0.5 shadow-xs cursor-pointer backdrop-blur-xl"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      className="size-5"
+                    >
+                      <path d={s.path} />
+                    </svg>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* Key Metric Counters */}
+            <dl
+              className="grid grid-cols-3 gap-6 sm:gap-12 pt-8 border-t border-slate-200/80 dark:border-white/[0.08] max-w-2xl hero-in"
+              style={{ ["--d" as string]: "320ms" }}
+            >
+              {stats.map((s) => (
+                <StatCounter key={s.label} targetValue={s.value} label={s.label} />
+              ))}
+            </dl>
           </div>
 
-          {/* Headline & Narrative Lead */}
-          <div className="space-y-5 max-w-4xl">
-            <h1
-              className="text-5xl sm:text-7xl md:text-8xl font-black tracking-tight leading-[1.05] hero-in text-slate-900 dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-b dark:from-white dark:via-white/95 dark:to-slate-400"
-              style={{ ["--d" as string]: "80ms" }}
-            >
-              Backend &amp; AI <br className="hidden sm:inline" />
-              Engineer
-            </h1>
-            <p
-              className="text-lg sm:text-xl md:text-2xl text-slate-600 dark:text-slate-400 font-normal leading-relaxed max-w-2xl hero-in"
-              style={{ ["--d" as string]: "160ms" }}
-            >
-              Architecting high-throughput distributed systems, analytical APIs, and production-grade{" "}
-              <span className="text-cyan-700 dark:text-cyan-400 font-medium">Generative AI</span> workflows with Python.
-            </p>
-          </div>
-
-          {/* Socials & Resume CTA */}
+          {/* Flagship work, visible without scrolling on wide screens */}
           <div
-            className="flex flex-wrap items-center gap-3 pt-2 hero-in"
+            className="hidden xl:flex flex-col gap-5 hero-in"
             style={{ ["--d" as string]: "240ms" }}
           >
-            {/* Resume Button */}
-            <a
-              id="download-resume"
-              href={profile.resume}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => showToast("Opening Resume PDF...", "file")}
-              aria-label="View and download resume (PDF)"
-              className="resume-btn group relative inline-flex items-center justify-center gap-2.5 h-12 px-7 rounded-full font-medium text-sm sm:text-base text-white bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 shadow-[0_0_25px_rgba(6,182,212,0.25)] hover:shadow-[0_0_35px_rgba(6,182,212,0.45)] hover:scale-[1.02] transition-all duration-300 cursor-pointer"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                className="size-4.5 transition-transform duration-200 group-hover:translate-y-0.5"
+            {heroProjects.map((p) => (
+              <Link
+                key={p.href}
+                href={p.href}
+                className="group block rounded-3xl overflow-hidden border border-[var(--card-border)] hover:border-sec/50 bg-[var(--card-bg)] shadow-[var(--card-shadow)] hover:-translate-y-1 transition duration-300"
               >
-                <path d="M13 10H18L12 16L6 10H11V3H13V10ZM4 19H20V12H22V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V12H4V19Z" />
-              </svg>
-              <span>Resume</span>
-            </a>
-
-            {/* Social Links */}
-            <div className="flex items-center gap-2">
-              {socials.map((s) => (
-                <a
-                  key={s.label}
-                  target={s.href.startsWith("mailto:") ? undefined : "_blank"}
-                  rel={s.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-                  href={s.href}
-                  aria-label={s.label}
-                  title={s.label}
-                  className="size-12 flex items-center justify-center text-[var(--white-icon)] hover:text-[var(--sec)] transition duration-200 border border-[var(--card-border)] hover:border-[var(--sec)]/40 rounded-full bg-[var(--component-bg)] hover:bg-[var(--card-hover-bg)] hover:-translate-y-0.5 shadow-xs cursor-pointer backdrop-blur-xl"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    className="size-5"
+                <Image
+                  src={p.image}
+                  alt=""
+                  sizes="360px"
+                  className="w-full aspect-[16/9] object-cover"
+                />
+                <span className="flex items-center justify-between gap-3 px-5 py-3 text-sm">
+                  <span>
+                    <span className="font-semibold">{p.name}</span>
+                    <span className="text-[var(--white-icon)]"> · {p.detail}</span>
+                  </span>
+                  <span
+                    className="text-[var(--sec)] transition-transform group-hover:translate-x-1"
+                    aria-hidden="true"
                   >
-                    <path d={s.path} />
-                  </svg>
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Key Metric Counters */}
-          <dl
-            className="grid grid-cols-3 gap-6 sm:gap-12 pt-8 border-t border-slate-200/80 dark:border-white/[0.08] max-w-2xl hero-in"
-            style={{ ["--d" as string]: "320ms" }}
-          >
-            {stats.map((s) => (
-              <StatCounter key={s.label} targetValue={s.value} label={s.label} />
+                    →
+                  </span>
+                </span>
+              </Link>
             ))}
-          </dl>
+          </div>
         </div>
 
         <LogoWall />

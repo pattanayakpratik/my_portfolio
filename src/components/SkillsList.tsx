@@ -74,7 +74,7 @@ const skills = [
       "Predictive modeling with scikit-learn & TensorFlow",
       "Data preprocessing with Pandas",
       "Model evaluation & fine-tuning",
-      "AWS Certified — ML & AI Fundamentals",
+      "AWS Training — ML & AI Fundamentals",
     ],
   },
   {
@@ -113,7 +113,7 @@ const SkillsList = () => {
         </h2>
 
         {/* Quick Filter Stack Bar */}
-        <div className="flex items-center gap-2 mt-4 overflow-x-auto no-scrollbar pb-1">
+        <div className="flex flex-wrap items-center gap-2 mt-4 pb-1">
           <span className="flex items-center gap-1.5 text-xs font-mono text-[var(--sec)] uppercase tracking-wider shrink-0 font-semibold">
             <Zap className="size-3.5" /> Filter by Stack:
           </span>
@@ -124,7 +124,6 @@ const SkillsList = () => {
             { label: "Sockets", query: "Sockets" },
             { label: "SQLite / SQL", query: "SQLite" },
             { label: "PyQt5 / GUI", query: "PyQt5" },
-            { label: "C++ / C#", query: "C++" },
           ].map((item) => (
             <button
               key={item.label}
@@ -134,7 +133,7 @@ const SkillsList = () => {
                   new CustomEvent("filter-project-tag", { detail: { tag: item.query } })
                 );
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono border border-[var(--white-icon-tr)] bg-[var(--component-bg)] backdrop-blur-2xl hover:bg-[var(--white-icon-tr)] hover:border-[var(--sec)]/50 text-[var(--white-icon)] hover:text-[var(--sec)] transition-all cursor-pointer shrink-0 shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono border border-[var(--white-icon-tr)] bg-[var(--component-bg)] backdrop-blur-2xl hover:bg-[var(--white-icon-tr)] hover:border-sec/50 text-[var(--white-icon)] hover:text-[var(--sec)] transition-all cursor-pointer shrink-0 shadow-xs"
               title={`View projects built with ${item.label}`}
             >
               <span>{item.label}</span>
@@ -156,8 +155,8 @@ const SkillsList = () => {
                   <div
                     className={`card relative w-full rounded-2xl text-left transition-all duration-200 border overflow-hidden backdrop-blur-xl ${
                       isOpen
-                        ? "bg-[var(--card-hover-bg)] border-[var(--sec)]/70 shadow-sm ring-1 ring-[var(--sec)]/30"
-                        : "border-[var(--white-icon-tr)] hover:border-[var(--sec)]/40 hover:bg-[var(--card-hover-bg)]"
+                        ? "bg-[var(--card-hover-bg)] border-sec/70 shadow-sm ring-1 ring-sec/30"
+                        : "border-[var(--white-icon-tr)] hover:border-sec/40 hover:bg-[var(--card-hover-bg)]"
                     }`}
                   >
                     {/* Clean Left Accent Strip on Open */}

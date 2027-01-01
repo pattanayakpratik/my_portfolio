@@ -8,7 +8,7 @@ export const cypherVoiceCommands: VoiceCommand[] = [
   {
     category: "Generative Intelligence",
     trigger: '"Cypher, explain quantum computing like I\'m five"',
-    action: "Google Gemini 1.5 Flash conversational synthesis & neural voice reply",
+    action: "Google Gemini 2.5 Flash conversational synthesis & neural voice reply",
   },
   {
     category: "System Automation",

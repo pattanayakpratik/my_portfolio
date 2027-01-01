@@ -55,17 +55,17 @@ export default function CodeTerminal({
   const getTokenColor = (colorType: string) => {
     switch (colorType) {
       case "keyword":
-        return "text-sky-600 dark:text-cyan-400 font-semibold";
+        return "text-sky-700 dark:text-cyan-400 font-semibold";
       case "function":
-        return "text-amber-600 dark:text-amber-300 font-medium";
+        return "text-amber-700 dark:text-amber-300 font-medium";
       case "entity":
         return "text-cyan-700 dark:text-sky-300 font-medium";
       case "string":
-        return "text-emerald-600 dark:text-emerald-400";
+        return "text-emerald-700 dark:text-emerald-400";
       case "comment":
         return "text-slate-400 dark:text-slate-500 italic";
       case "operator":
-        return "text-sky-600 dark:text-cyan-300";
+        return "text-sky-700 dark:text-cyan-300";
       case "variable":
         return "text-slate-900 dark:text-slate-100 font-medium";
       default:
@@ -79,7 +79,7 @@ export default function CodeTerminal({
       <div className="h-[2px] w-full bg-gradient-to-r from-[var(--sec)] via-sky-400 to-[var(--sec)]" />
 
       {/* Window Title Bar */}
-      <div className="flex items-center justify-between px-5 py-3.5 border-b border-[var(--white-icon-tr)] bg-[var(--container)]/50 backdrop-blur-xl gap-2">
+      <div className="flex items-center justify-between px-5 py-3.5 border-b border-[var(--white-icon-tr)] bg-container/50 backdrop-blur-xl gap-2">
         {/* macOS Traffic Lights */}
         <div className="flex items-center gap-2 shrink-0">
           <span className="w-3 h-3 rounded-full bg-[#ef4444] inline-block shadow-xs" />
@@ -108,7 +108,7 @@ export default function CodeTerminal({
                 className={`shrink-0 flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono transition-all duration-200 cursor-pointer ${
                   isActive
                     ? "bg-[var(--card-hover-bg)] text-[var(--sec)] shadow-xs border border-[var(--white-icon-tr)] font-semibold"
-                    : "text-[var(--white-icon)] hover:text-[var(--white)] hover:bg-[var(--white-icon-tr)]/50 border border-transparent"
+                    : "text-[var(--white-icon)] hover:text-[var(--white)] hover:bg-white-icon-tr/50 border border-transparent"
                 }`}
               >
                 <span
@@ -130,7 +130,7 @@ export default function CodeTerminal({
             className={`shrink-0 flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono transition-all duration-200 cursor-pointer ${
               viewMode === "cli"
                 ? "bg-[var(--card-hover-bg)] text-cyan-700 dark:text-cyan-400 shadow-xs border border-[var(--white-icon-tr)] font-semibold"
-                : "text-[var(--white-icon)] hover:text-[var(--white)] hover:bg-[var(--white-icon-tr)]/50 border border-transparent"
+                : "text-[var(--white-icon)] hover:text-[var(--white)] hover:bg-white-icon-tr/50 border border-transparent"
             }`}
           >
             <span
@@ -150,7 +150,7 @@ export default function CodeTerminal({
             <button
               type="button"
               onClick={() => setViewMode("code")}
-              className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono text-[var(--white-icon)] hover:text-[var(--white)] hover:bg-[var(--white-icon-tr)]/60 transition cursor-pointer border border-[var(--white-icon-tr)]"
+              className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono text-[var(--white-icon)] hover:text-[var(--white)] hover:bg-white-icon-tr/60 transition cursor-pointer border border-[var(--white-icon-tr)]"
             >
               &lt;/&gt; View Code
             </button>
@@ -159,7 +159,7 @@ export default function CodeTerminal({
               <button
                 type="button"
                 onClick={() => setViewMode("cli")}
-                className="hidden sm:inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-mono text-[var(--sec)] hover:bg-[var(--white-icon-tr)]/40 transition cursor-pointer border border-transparent hover:border-[var(--white-icon-tr)]"
+                className="hidden sm:inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-mono text-[var(--sec)] hover:bg-white-icon-tr/40 transition cursor-pointer border border-transparent hover:border-[var(--white-icon-tr)]"
                 title="Launch Interactive Shell"
               >
                 &gt;_ CLI
@@ -168,7 +168,7 @@ export default function CodeTerminal({
                 type="button"
                 onClick={handleCopy}
                 aria-label="Copy code"
-                className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs text-[var(--white-icon)] hover:text-[var(--sec)] hover:bg-[var(--white-icon-tr)]/60 transition-colors cursor-pointer border border-transparent hover:border-[var(--white-icon-tr)]"
+                className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs text-[var(--white-icon)] hover:text-[var(--sec)] hover:bg-white-icon-tr/60 transition-colors cursor-pointer border border-transparent hover:border-[var(--white-icon-tr)]"
               >
                 {copied ? (
                   <>
@@ -176,7 +176,7 @@ export default function CodeTerminal({
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 20 20"
                       fill="currentColor"
-                      className="w-3.5 h-3.5 text-emerald-500"
+                      className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400"
                     >
                       <path
                         fillRule="evenodd"
@@ -184,7 +184,7 @@ export default function CodeTerminal({
                         clipRule="evenodd"
                       />
                     </svg>
-                    <span className="text-emerald-500 font-medium">Copied</span>
+                    <span className="text-emerald-700 dark:text-emerald-400 font-medium">Copied</span>
                   </>
                 ) : (
                   <>
@@ -221,7 +221,7 @@ export default function CodeTerminal({
           >
             {snippet.lines.map((line, idx) => (
               <div key={`${activeCategory}-${idx}`} className="flex items-start gap-4 group">
-                <span className="text-[var(--white-icon)]/50 select-none text-[11px] w-5 text-right shrink-0 pt-0.5 font-mono">
+                <span className="text-white-icon/50 select-none text-[11px] w-5 text-right shrink-0 pt-0.5 font-mono">
                   {line.num}
                 </span>
                 <div className="flex-1 whitespace-pre">

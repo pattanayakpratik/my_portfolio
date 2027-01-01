@@ -57,3 +57,6 @@ public/llms.txt
 .claude/
 agent/
 skills-lock.json
+
+# Python cache
+__pycache__/
