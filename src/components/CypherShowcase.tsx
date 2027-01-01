@@ -10,7 +10,7 @@ import CypherCommands from "./cypher/CypherCommands";
 import CypherQuickStart from "./cypher/CypherQuickStart";
 
 export default function CypherShowcase() {
-  const cypher = featuredProjects.find((p) => p.title === "Cypher AI");
+  const cypher = featuredProjects.find((p) => p.image === "cypher");
   const screenshots = cypher?.screenshots || [];
 
   const downloadUrl =
@@ -55,10 +55,10 @@ export default function CypherShowcase() {
       {/* Hero Header */}
       <header className="mb-12">
         <div className="flex items-center gap-2 mb-3 flex-wrap">
-          <span className="px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider uppercase bg-[var(--sec)]/15 text-[var(--sec)] border border-[var(--sec)]/30">
+          <span className="px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider uppercase bg-sec/15 text-[var(--sec)] border border-sec/30">
             F.R.I.D.A.Y. DESKTOP HUD
           </span>
-          <span className="px-2.5 py-1 rounded-md text-xs font-mono bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+          <span className="px-2.5 py-1 rounded-md text-xs font-mono bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 border border-emerald-500/20">
             Standalone Windows x64
           </span>
         </div>
@@ -82,7 +82,7 @@ export default function CypherShowcase() {
             className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--sec)] text-white dark:text-[#101010] font-semibold text-sm shadow-md hover:scale-105 transition-transform"
           >
             <span>Download Cypher-AI.exe (176 MB)</span>
-            <span className="text-xs opacity-80">Windows</span>
+            <span className="text-xs font-normal">Windows</span>
           </a>
 
           <a

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 
 export interface CypherScreenshotItem {
@@ -24,15 +24,23 @@ export default function CypherGallery({ screenshots }: CypherGalleryProps) {
   const totalScreens = screenshots.length;
   const activeScreen = screenshots[activeTab] || screenshots[0];
 
-  // Eagerly preload all screenshots into browser cache on mount
+  const tabsRef = useRef<HTMLDivElement>(null);
+
+  // Don't auto-rotate for visitors who asked their device for less motion
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      screenshots.forEach((screen) => {
-        const img = new window.Image();
-        img.src = screen.src;
-      });
-    }
-  }, [screenshots]);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setIsAutoPlay(false);
+  }, []);
+
+  // Keep the active tab in view without scrolling the page itself
+  useEffect(() => {
+    const tabs = tabsRef.current;
+    const tab = tabs?.children[activeTab] as HTMLElement | undefined;
+    if (!tabs || !tab) return;
+    tabs.scrollTo({
+      left: tab.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - tab.offsetWidth) / 2,
+      behavior: "smooth",
+    });
+  }, [activeTab]);
 
   const handleNext = useCallback(() => {
     if (totalScreens > 0) {
@@ -84,7 +92,7 @@ export default function CypherGallery({ screenshots }: CypherGalleryProps) {
             onClick={() => setIsAutoPlay((v) => !v)}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium border transition-all cursor-pointer ${
               isAutoPlay
-                ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20"
+                ? "bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20"
                 : "bg-[var(--component-bg)] text-[var(--white-icon)] border-[var(--white-icon-tr)] hover:text-[var(--white)]"
             }`}
             title={isAutoPlay ? "Pause auto-switch" : "Resume auto-switch"}
@@ -101,7 +109,7 @@ export default function CypherGallery({ screenshots }: CypherGalleryProps) {
             <button
               type="button"
               onClick={handlePrev}
-              className="size-7 rounded-full flex items-center justify-center text-xs text-[var(--white-icon)] hover:text-[var(--white)] hover:bg-[var(--white-icon-tr)] transition-colors cursor-pointer"
+              className="size-8 rounded-full flex items-center justify-center text-xs text-[var(--white-icon)] hover:text-[var(--white)] hover:bg-[var(--white-icon-tr)] transition-colors cursor-pointer"
               title="Previous Screenshot (Left Arrow)"
               aria-label="Previous screenshot"
             >
@@ -113,7 +121,7 @@ export default function CypherGallery({ screenshots }: CypherGalleryProps) {
             <button
               type="button"
               onClick={handleNext}
-              className="size-7 rounded-full flex items-center justify-center text-xs text-[var(--white-icon)] hover:text-[var(--white)] hover:bg-[var(--white-icon-tr)] transition-colors cursor-pointer"
+              className="size-8 rounded-full flex items-center justify-center text-xs text-[var(--white-icon)] hover:text-[var(--white)] hover:bg-[var(--white-icon-tr)] transition-colors cursor-pointer"
               title="Next Screenshot (Right Arrow)"
               aria-label="Next screenshot"
             >
@@ -124,7 +132,7 @@ export default function CypherGallery({ screenshots }: CypherGalleryProps) {
       </div>
 
       {/* State Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-4">
+      <div ref={tabsRef} className="flex items-center gap-2 overflow-x-auto no-scrollbar p-1 pb-3 -mx-1 mb-3">
         {screenshots.map((screen, idx) => {
           const isActive = activeTab === idx;
           return (
@@ -134,8 +142,8 @@ export default function CypherGallery({ screenshots }: CypherGalleryProps) {
               onClick={() => setActiveTab(idx)}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 shrink-0 cursor-pointer ${
                 isActive
-                  ? "bg-[var(--component-bg)] text-[var(--white)] shadow-md border border-[var(--sec)]/70 ring-2 ring-[var(--sec)]/20 font-semibold scale-[1.02]"
-                  : "bg-[var(--component-bg)]/60 text-[var(--white-icon)] hover:text-[var(--white)] hover:bg-[var(--component-bg)] border border-[var(--white-icon-tr)]"
+                  ? "bg-[var(--component-bg)] text-[var(--white)] shadow-md border border-sec/70 ring-2 ring-sec/20 font-semibold scale-[1.02]"
+                  : "bg-component-bg/60 text-[var(--white-icon)] hover:text-[var(--white)] hover:bg-[var(--component-bg)] border border-[var(--white-icon-tr)]"
               }`}
             >
               <span
@@ -143,7 +151,7 @@ export default function CypherGallery({ screenshots }: CypherGalleryProps) {
                 style={{ backgroundColor: screen.stateColor }}
               />
               <span>{screen.label}</span>
-              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--white-icon-tr)] opacity-80">
+              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--white-icon-tr)]">
                 {screen.shortTag}
               </span>
             </button>
@@ -164,7 +172,7 @@ export default function CypherGallery({ screenshots }: CypherGalleryProps) {
           />
         )}
 
-        <div className="relative rounded-2xl overflow-hidden border border-[var(--white-icon-tr)] bg-black/90 shadow-2xl">
+        <div className="relative rounded-2xl overflow-hidden border border-[var(--white-icon-tr)] bg-[var(--background)] shadow-2xl">
           {/* Live Progress Bar */}
           {isAutoPlay && (
             <div className="absolute top-0 left-0 right-0 h-1 bg-white/5 z-30 overflow-hidden">
@@ -184,7 +192,7 @@ export default function CypherGallery({ screenshots }: CypherGalleryProps) {
             type="button"
             onClick={handlePrev}
             aria-label="Previous screenshot"
-            className="absolute left-3 top-1/2 -translate-y-1/2 z-30 size-10 rounded-full bg-black/60 hover:bg-black/90 text-white/70 hover:text-white border border-white/10 hover:border-white/30 backdrop-blur-md flex items-center justify-center transition-all opacity-0 group-hover/viewport:opacity-100 cursor-pointer shadow-lg hover:scale-110"
+            className="absolute left-3 top-1/2 -translate-y-1/2 z-30 size-10 rounded-full bg-black/60 hover:bg-black/90 text-white/70 hover:text-white border border-white/10 hover:border-white/30 backdrop-blur-md flex items-center justify-center transition-all opacity-0 group-hover/viewport:opacity-100 focus-visible:opacity-100 cursor-pointer shadow-lg hover:scale-110"
           >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="size-5">
               <polyline points="15 18 9 12 15 6" />
@@ -195,7 +203,7 @@ export default function CypherGallery({ screenshots }: CypherGalleryProps) {
             type="button"
             onClick={handleNext}
             aria-label="Next screenshot"
-            className="absolute right-3 top-1/2 -translate-y-1/2 z-30 size-10 rounded-full bg-black/60 hover:bg-black/90 text-white/70 hover:text-white border border-white/10 hover:border-white/30 backdrop-blur-md flex items-center justify-center transition-all opacity-0 group-hover/viewport:opacity-100 cursor-pointer shadow-lg hover:scale-110"
+            className="absolute right-3 top-1/2 -translate-y-1/2 z-30 size-10 rounded-full bg-black/60 hover:bg-black/90 text-white/70 hover:text-white border border-white/10 hover:border-white/30 backdrop-blur-md flex items-center justify-center transition-all opacity-0 group-hover/viewport:opacity-100 focus-visible:opacity-100 cursor-pointer shadow-lg hover:scale-110"
           >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="size-5">
               <polyline points="9 18 15 12 9 6" />
@@ -203,7 +211,7 @@ export default function CypherGallery({ screenshots }: CypherGalleryProps) {
           </button>
 
           {/* Layered Cross-Fade Image Container for Zero Lag */}
-          <div className="relative aspect-[16/9] w-full max-h-[560px]">
+          <div className="relative aspect-[16/9] w-full max-h-[560px] bg-[#0b0d0f]">
             {screenshots.map((screen, idx) => {
               const isCurrent = activeTab === idx;
               return (
@@ -227,7 +235,7 @@ export default function CypherGallery({ screenshots }: CypherGalleryProps) {
 
             {/* State Watermark */}
             {activeScreen && (
-              <div className="absolute top-4 left-4 z-20 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-white/15 text-xs font-mono font-medium shadow-md">
+              <div className="absolute top-4 left-4 z-20 hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-white/15 text-xs font-mono font-medium shadow-md">
                 <span
                   className="size-2.5 rounded-full animate-pulse"
                   style={{ backgroundColor: activeScreen.stateColor }}
@@ -239,14 +247,14 @@ export default function CypherGallery({ screenshots }: CypherGalleryProps) {
             )}
 
             {/* Quick Counter Badge */}
-            <div className="absolute bottom-4 right-4 z-20 px-2.5 py-1 rounded-md bg-black/80 backdrop-blur-md border border-white/10 text-[11px] font-mono text-white/80">
+            <div className="absolute bottom-4 right-4 z-20 hidden sm:block px-2.5 py-1 rounded-md bg-black/80 backdrop-blur-md border border-white/10 text-[11px] font-mono text-white/80">
               {activeTab + 1} / {totalScreens}
             </div>
           </div>
 
           {/* Technical Caption Bar */}
           {activeScreen && (
-            <div className="p-5 md:p-6 bg-[var(--component-bg)] border-t border-[var(--white-icon-tr)] flex items-start gap-4 z-20 relative">
+            <div className="p-5 md:p-6 border-t border-[var(--white-icon-tr)] flex items-start gap-4 z-20 relative">
               <div
                 className="size-3.5 rounded-full mt-1 shrink-0 transition-colors duration-500"
                 style={{ backgroundColor: activeScreen.stateColor }}
@@ -266,7 +274,7 @@ export default function CypherGallery({ screenshots }: CypherGalleryProps) {
 
       {/* Thumbnail Preview Strip */}
       <div
-        className="grid gap-2 md:gap-3 mt-4"
+        className="hidden sm:grid gap-2 md:gap-3 mt-4"
         style={{ gridTemplateColumns: `repeat(${totalScreens}, minmax(0, 1fr))` }}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
@@ -280,7 +288,7 @@ export default function CypherGallery({ screenshots }: CypherGalleryProps) {
               onClick={() => setActiveTab(idx)}
               className={`relative aspect-[16/9] rounded-xl overflow-hidden border-2 transition-all duration-300 cursor-pointer ${
                 isActive
-                  ? "scale-[1.04] shadow-lg ring-2 ring-[var(--sec)]/40 opacity-100 z-10"
+                  ? "scale-[1.04] shadow-lg ring-2 ring-sec/40 opacity-100 z-10"
                   : "border-[var(--white-icon-tr)] opacity-50 hover:opacity-100 hover:border-[var(--white-icon)]"
               }`}
               style={{
