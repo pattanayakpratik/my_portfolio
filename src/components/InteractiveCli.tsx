@@ -7,7 +7,7 @@ import {
   handleAskQuery,
   type CliOutputLine,
 } from "@/data/terminalCli";
-import { profile } from "@/data/profile";
+import { profile, PYSHARE_VERSION } from "@/data/profile";
 import { showToast } from "./Toast";
 
 interface InteractiveCliProps {
@@ -184,9 +184,9 @@ export default function InteractiveCli({ onExit }: InteractiveCliProps) {
           { text: "│ Project              │ Core Stack & Architecture          │ Status   │", type: "ascii" },
           { text: "├──────────────────────┼────────────────────────────────────┼──────────┤", type: "ascii" },
           { text: "│ 1. PulseEngine       │ FastAPI, Postgres, Redis, Outbox   │ ● LIVE   │", type: "ascii" },
-          { text: "│ 2. PyShare v4.9.3    │ WebRTC P2P, Python LAN, Quick Chat │ ● LIVE   │", type: "ascii" },
+          { text: `│ 2. PyShare ${PYSHARE_VERSION}    │ WebRTC P2P, Python LAN, Quick Chat │ ● LIVE   │`, type: "ascii" },
           { text: "│ 3. Smart Campus Att. │ Next.js, Flutter, Flask, Supabase  │ ● LIVE   │", type: "ascii" },
-          { text: "│ 4. Cypher AI         │ Python, Gemini 1.5, PyQt5 HUD      │ EXE READY│", type: "ascii" },
+          { text: "│ 4. Cypher AI         │ Python, Gemini 2.5, PyQt5 HUD      │ EXE READY│", type: "ascii" },
           { text: "└──────────────────────┴────────────────────────────────────┴──────────┘", type: "ascii" },
           { text: "Tip: Type 'demo pulseengine', 'demo pyshare', or 'demo attendance' to launch!", type: "success" },
         ];
@@ -232,7 +232,7 @@ export default function InteractiveCli({ onExit }: InteractiveCliProps) {
           newLines = [
             { text: `Resume for ${profile.name}:`, type: "info" },
             { text: `Role: ${profile.role} | Location: ${profile.location}`, type: "default" },
-            { text: `CGPI: 8.65 (B.Sc. IT) | Certification: AWS Certified ML & AI`, type: "default" },
+            { text: `CGPI: 8.65 (B.Sc. IT) | AWS Training: ML & AI Fundamentals`, type: "default" },
             { text: `Direct Download URL: ${profile.resume}`, type: "success" },
           ];
         } else {
@@ -301,11 +301,11 @@ export default function InteractiveCli({ onExit }: InteractiveCliProps) {
       case "info":
         return "text-[var(--sec)] font-semibold";
       case "success":
-        return "text-emerald-500 dark:text-emerald-400";
+        return "text-emerald-700 dark:text-emerald-400";
       case "warning":
-        return "text-amber-500 dark:text-amber-400";
+        return "text-amber-700 dark:text-amber-400";
       case "error":
-        return "text-rose-500 dark:text-rose-400";
+        return "text-rose-700 dark:text-rose-400";
       case "ascii":
         return "text-slate-500 dark:text-slate-400 font-mono";
       default:
@@ -351,7 +351,7 @@ export default function InteractiveCli({ onExit }: InteractiveCliProps) {
           onChange={(e) => setInputVal(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder="Type 'help', 'neofetch', or 'ask ...'"
-          className="flex-1 bg-transparent text-[var(--white)] font-mono text-xs sm:text-[13px] outline-none placeholder:text-[var(--white-icon)]/40"
+          className="flex-1 bg-transparent text-[var(--white)] font-mono text-xs sm:text-[13px] outline-none placeholder:text-white-icon/90"
           autoFocus
           spellCheck={false}
           autoComplete="off"

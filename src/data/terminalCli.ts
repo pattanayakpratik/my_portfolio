@@ -1,4 +1,4 @@
-import { profile, stats } from "@/data/profile";
+import { profile, stats, PYSHARE_VERSION } from "@/data/profile";
 
 export interface CliOutputLine {
   text: string;
@@ -26,7 +26,7 @@ export function getNeofetchOutput(theme: string): CliOutputLine[] {
     { text: `                      Role: ${profile.role}`, type: "ascii" },
     { text: `                      Location: ${profile.location}`, type: "ascii" },
     { text: `                      CGPI: ${stats[0].value} (${stats[0].label})`, type: "ascii" },
-    { text: `                      Certification: AWS Certified (${stats[1].label})`, type: "ascii" },
+    { text: `                      Training: AWS (ML & AI Fundamentals)`, type: "ascii" },
     { text: `                      Stack: Python, Next.js, Flask, FastAPI, Postgres`, type: "ascii" },
     { text: `                      Status: Open to high-impact opportunities [ACTIVE]`, type: "success" },
   ];
@@ -59,7 +59,7 @@ export function handleAskQuery(query: string): CliOutputLine[] {
   if (q.includes("project") || q.includes("pyshare") || q.includes("cypher") || q.includes("pulse") || q.includes("attendance")) {
     return [
       { text: "Featured Projects by Pratik:", type: "info" },
-      { text: "1. PyShare (v4.9.3): Cross-platform P2P file transfer, LAN quick chat, & universal clipboard. Visit /projects/pyshare", type: "default" },
+      { text: `1. PyShare (${PYSHARE_VERSION}): Cross-platform P2P file transfer, LAN quick chat, & universal clipboard. Visit /projects/pyshare`, type: "default" },
       { text: "2. PulseEngine: Distributed notification infrastructure (FastAPI, Postgres, Redis, Next.js 16). Demo: pulse-engine-dashboard-ten.vercel.app", type: "default" },
       { text: "3. Smart Campus Attendance: Multi-tenant QR attendance platform (Next.js, Flutter, Flask, Supabase). Demo: smartcampus-attendance.vercel.app", type: "default" },
       { text: "4. Cypher: Desktop voice assistant with async event loop and PyQt holographic HUD. Visit /projects/cypher", type: "default" },
@@ -72,7 +72,7 @@ export function handleAskQuery(query: string): CliOutputLine[] {
       { text: "• Languages: Python, TypeScript, JavaScript, SQL, C++, Bash", type: "default" },
       { text: "• Frameworks: Next.js, React, Flask, FastAPI, Tailwind CSS", type: "default" },
       { text: "• AI & Data: Gemini API, Groq, ChromaDB (RAG), scikit-learn, TensorFlow", type: "default" },
-      { text: "• Databases & Cloud: PostgreSQL, Supabase, MySQL, AWS (Certified), Vercel", type: "default" },
+      { text: "• Databases & Cloud: PostgreSQL, Supabase, MySQL, AWS, Vercel", type: "default" },
     ];
   }
 
@@ -89,7 +89,7 @@ export function handleAskQuery(query: string): CliOutputLine[] {
     return [
       { text: "Education & Qualifications:", type: "info" },
       { text: `• B.Sc. Information Technology — CGPI: ${stats[0].value}`, type: "default" },
-      { text: "• AWS Certified Machine Learning & AI Practitioner", type: "default" },
+      { text: "• AWS Training: Fundamentals of Machine Learning & AI (completion certificate)", type: "default" },
     ];
   }
 
