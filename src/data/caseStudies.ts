@@ -1,3 +1,5 @@
+import { PYSHARE_VERSION } from "./profile";
+
 export interface CaseStudy {
   id: string;
   slug: string;
@@ -27,48 +29,47 @@ export const caseStudies: CaseStudy[] = [
     id: "pyshare",
     slug: "pyshare-architecture",
     title: "Designing a Zero-Config P2P LAN File Transfer Engine",
-    subtitle: "High-throughput chunked socket streaming, UDP broadcast discovery, and v4.9.3 security hardening",
+    subtitle: "HTTP file streaming, UDP room discovery, WebRTC web mode, and PIN protection",
     category: "Distributed Systems & Networking",
     readTime: "7 min read",
-    date: "November 2026",
+    date: "December 2026",
     summary:
-      "PyShare solves the friction of moving multi-gigabyte datasets, seekable media, and universal clipboard across local networks without external cloud drives. By coupling UDP broadcast beaconing for zero-configuration discovery with chunked TCP streams, v4.9.3 sliding-window rate limiting, LAN Quick Chat, and a dual Cyberpunk/Liquid Glass interface, it achieves wire-speed throughput with zero cloud dependencies.",
+      "PyShare moves large files, media, and clipboard text between devices without a cloud drive. A Windows app runs a local web server that phones and laptops open in the browser, and a separate web version connects two browsers directly over WebRTC.",
     highlights: [
-      "Zero-config peer discovery via UDP broadcast sockets (port 5005 & port 53535)",
-      "High-throughput chunked TCP transfer using 64KB optimized buffer slices & 4MB window scaling",
-      "End-to-end SHA-256 chunk hashing preventing corrupt partial writes",
-      "v4.9.3 Upgrades: LAN Quick Chat, Knock-to-Join approval flow, and active peer inspector with IP masking",
-      "HTTP 206 Partial Content byte-range streaming for seekable audio/video & recursive folder uploads",
-      "Dual interface: Native desktop studio + embedded HTTP web server for mobile devices",
+      "Automatic room discovery with UDP broadcast beacons on port 53535",
+      "Files are streamed over HTTP in 1 MB reads with 4 MB socket buffers",
+      "HTTP 206 range requests make shared video and audio seekable",
+      `${PYSHARE_VERSION}: right-click sharing on Windows, and files are sent from where they are without a copy`,
+      "Knock-to-Join approval, Quick Chat, and a connected-device list with masked IPs",
+      "Web version sends files browser to browser over WebRTC data channels",
     ],
     architecturePoints: [
       {
-        title: "1. Zero-Configuration Peer Discovery via UDP Broadcast",
+        title: "1. Room Discovery with UDP Broadcast",
         description:
-          "Rather than requiring users to manually lookup and enter IP addresses, PyShare hosts broadcast periodic JSON datagram beacons containing machine hostnames and listening ports to the broadcast address (255.255.255.255:5005). Clients listen asynchronously on a background daemon thread, populating the active peer table with zero manual user friction.",
-        codeSnippet: `def broadcast_beacon(port: int, host_name: str):\n    sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\n    sock.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)\n    payload = json.dumps({"host": host_name, "port": port}).encode()\n    while is_running:\n        sock.sendto(payload, ("255.255.255.255", 5005))\n        time.sleep(2.0)`,
+          "Nobody has to look up an IP address. Every 3 seconds each host broadcasts a small JSON beacon on UDP port 53535, and a background thread listens for other hosts. Beacons are not authenticated, so every field is validated and the room link is rebuilt from the IP and port. A fake beacon cannot plant a harmful link.",
+        codeSnippet: `def parse_discovery_beacon(info, src_ip, now):\n    if not isinstance(info, dict) or info.get("app") != "PyShare":\n        return None\n    try:\n        peer_ip = str(ipaddress.IPv4Address(str(info.get("ip") or src_ip)))\n        peer_port = int(info.get("port"))\n    except (ValueError, TypeError):\n        return None\n    if not 0 < peer_port < 65536:\n        return None`,
       },
       {
-        title: "2. Chunked TCP Streaming & Stream Integrity",
+        title: "2. Streaming Large Files over HTTP",
         description:
-          "File transfers utilize dedicated TCP sockets. Files are decomposed into 64KB chunk buffers. The receiver receives a binary header indicating file size, name, and total chunk count before streaming payload bytes directly to disk with an active SHA-256 incremental checksum to ensure zero bit rot.",
-        codeSnippet: `CHUNK_SIZE = 64 * 1024  # 64 KB optimal TCP window slice\nwith open(filepath, "rb") as f:\n    hasher = hashlib.sha256()\n    while chunk := f.read(CHUNK_SIZE):\n        client_sock.sendall(chunk)\n        hasher.update(chunk)\nclient_sock.sendall(hasher.digest())`,
+          "Files are read and sent in 1 MB pieces, so a multi-gigabyte video never has to fit in memory. The server supports HTTP range requests (206 Partial Content), which lets a phone jump to any point in a video while it is still being served from the PC.",
       },
       {
-        title: "3. Universal Web Mode for Cross-Ecosystem Devices",
+        title: "3. Works on Phones Without an App",
         description:
-          "iOS and Android devices cannot run native Python Tkinter applications. To resolve this, PyShare includes a lightweight embedded HTTP/WS server. A mobile device simply scans the generated on-screen QR code to open an in-browser web app, uploading or downloading files directly through standard browser multipart HTTP streams.",
+          "Phones scan a QR code and use PyShare in the browser. On the same Wi-Fi they talk to the desktop app's local server. In the web version, two browsers connect directly over WebRTC and send 60 KB chunks, pausing when the channel's buffer fills up.",
       },
       {
-        title: "4. v4.9.3 Sliding-Window PIN Rate Limiter, CSRF Defense & LAN Quick Chat",
+        title: "4. PIN Lockout and Request Checks",
         description:
-          "To protect local hosts from brute-force PIN guessing, PyShare integrates a thread-safe sliding window rate limiter on `/login` (5 consecutive failures enforce a 30s client lockout). Mutating endpoints validate `Origin` and `Sec-Fetch-Site` against intranet drive-by CSRF attacks, while v4.9.3 adds an in-memory 30-message rolling LAN Quick Chat buffer with sender attribution and clipboard image paste.",
+          "The 4-digit PIN rotates every 30 seconds, and 5 wrong attempts lock that device out for 30 seconds. Host actions also check the request's origin, so another website open in the same browser cannot control PyShare.",
       },
     ],
     benchmarks: [
-      { metric: "Discovery Latency", value: "< 850 ms", detail: "Automatic UDP peer detection on standard Wi-Fi router" },
-      { metric: "Throughput", value: "92 MB/s", detail: "Sustained local transfer over 5GHz Wi-Fi / Gigabit LAN" },
-      { metric: "Cloud Egress Cost", value: "$0.00", detail: "100% peer-to-peer with zero intermediary cloud servers" },
+      { metric: "Local Transfer Speed", value: "50–100 MB/s", detail: "Range listed in the PyShare README for local Wi-Fi and LAN" },
+      { metric: "Discovery Beacon", value: "Every 3 s", detail: "UDP broadcast, so rooms appear without typing an IP" },
+      { metric: "PIN Lockout", value: "5 tries", detail: "Then a 30-second lockout for that device" },
     ],
     githubUrl: "https://github.com/pattanayakpratik/PyShare",
     showcaseUrl: "/projects/pyshare",
@@ -76,43 +77,43 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "cypher",
     slug: "cypher-architecture",
-    title: "Building an Asynchronous Desktop Voice Orchestrator",
-    subtitle: "Low-latency audio streaming, decoupled PyQt event loops, and multi-tier intent resolution",
+    title: "Building a Desktop Voice Assistant That Stays Responsive",
+    subtitle: "Background voice loop, thread-safe Qt signals, and a two-model AI fallback",
     category: "AI & Desktop Systems",
-    readTime: "7 min read",
-    date: "October 2026",
+    readTime: "4 min read",
+    date: "November 2026",
     summary:
-      "Cypher is a native desktop voice assistant engineered for productivity automation. By isolating microphone polling into background QThreads, implementing dynamic energy threshold calibration, and cascading regex heuristics into LLM calls, Cypher provides instant system command execution while maintaining a silky 60fps GUI.",
+      "Cypher is a Windows voice assistant with a PyQt5 interface. The voice loop runs on a background thread so the window keeps animating, common commands run directly on the PC, and everything else goes to Gemini with Groq as a backup.",
     highlights: [
-      "Decoupled multi-threaded audio pipeline preventing UI freeze during STT processing",
-      "Dynamic ambient noise calibration adapting microphone gain to background noise",
-      "Sub-15ms fast-path intent classifier for native desktop automation actions",
-      "Audio-reactive PyQt HUD with four synchronized visual states",
+      "Voice loop runs on a background thread, separate from the interface",
+      "Qt signals carry state changes safely from the voice thread to the window",
+      "Known commands are handled locally before any AI model is called",
+      "Gemini 2.5 Flash with automatic fallback to LLaMA 3.3 70B on Groq",
     ],
     architecturePoints: [
       {
-        title: "1. Thread Isolation: Decoupling Audio from the Qt Event Loop",
+        title: "1. Keeping the Window Responsive",
         description:
-          "Desktop voice assistants frequently suffer from GUI stuttering when the main thread blocks on microphone I/O or cloud API responses. Cypher isolates audio capture into a dedicated QThread worker. Custom Qt signals emit state transitions ('listening', 'processing', 'speaking') to update the HUD safely across thread boundaries.",
-        codeSnippet: `class VoiceWorker(QThread):\n    state_changed = pyqtSignal(str)\n    transcription_ready = pyqtSignal(str)\n\n    def run(self):\n        with sr.Microphone() as source:\n            self.recognizer.adjust_for_ambient_noise(source, duration=0.6)\n            self.state_changed.emit("listening")\n            audio = self.recognizer.listen(source)\n            self.state_changed.emit("processing")\n            text = self.recognizer.recognize_google(audio)\n            self.transcription_ready.emit(text)`,
+          "Listening to the microphone and waiting for an API both block. Cypher runs the whole voice loop on a Python background thread, and it never touches the interface directly. It emits Qt signals, and the window updates itself on the main thread.",
+        codeSnippet: `class MainWindow(QtWidgets.QMainWindow):\n    sig_log = pyqtSignal(str)\n    sig_state = pyqtSignal(str)\n\n    def update_state_threadsafe(self, state):\n        if self.core.is_active:\n            self.sig_state.emit(state)\n\n# started when the user activates Cypher\nself.ai_thread = threading.Thread(target=self.run_ai)\nself.ai_thread.daemon = True\nself.ai_thread.start()`,
       },
       {
-        title: "2. Multi-Tier Intent Resolution Pipeline",
+        title: "2. Local Commands First, AI Second",
         description:
-          "Sending every simple query ('open notepad', 'volume up', 'what time is it?') to an LLM incurs unnecessary latency and API cost. Cypher uses a two-tier evaluation model: Tier 1 matches deterministic regex heuristics executed locally in <15ms; Tier 2 passes open-ended reasoning queries to conversational LLMs with short contextual system prompts.",
+          "Requests such as opening an app, checking the weather, or shutting down are matched by keyword and handled directly. Shutdown and restart ask for a spoken yes first. Anything that is not a known command goes to Gemini, and if Gemini fails the same conversation is sent to LLaMA 3.3 70B on Groq.",
       },
       {
-        title: "3. Audio-Reactive State Machine",
+        title: "3. Four Visual States",
         description:
-          "The user interface renders distinct glowing visual feedback for each state in the interaction cycle. When text-to-speech output commences, speech generation runs asynchronously with speech synthesizer hooks to immediately return the HUD to 'IDLE' upon audio playback completion.",
+          "The interface shows whether Cypher is idle, listening, processing, or speaking. Speech plays on its own thread, and the interface returns to idle when playback ends or is interrupted.",
       },
     ],
     benchmarks: [
-      { metric: "Local Action Latency", value: "< 14 ms", detail: "Fast-path regex system execution without network overhead" },
-      { metric: "GUI Frame Rate", value: "60 FPS", detail: "Main Qt thread never blocked during background audio I/O" },
-      { metric: "Noise Adaptation", value: "600 ms", detail: "Automatic background noise threshold calibration on startup" },
+      { metric: "AI Models", value: "2", detail: "Gemini 2.5 Flash, with LLaMA 3.3 70B on Groq as backup" },
+      { metric: "Visual States", value: "4", detail: "Idle, listening, processing, and speaking" },
+      { metric: "Noise Calibration", value: "1 s", detail: "Microphone adjusts to background noise at startup" },
     ],
-    githubUrl: "https://github.com/pattanayakpratik/Cypher",
+    githubUrl: "https://github.com/pattanayakpratik/Cypher-AI",
     showcaseUrl: "/projects/cypher",
   },
   {
@@ -124,25 +125,25 @@ export const caseStudies: CaseStudy[] = [
     readTime: "8 min read",
     date: "November 2026",
     summary:
-      "Modern applications struggle with notification infrastructure: marketing broadcasts cause head-of-line blocking delaying critical OTPs, dual-write operations cause data loss during broker hiccups, and manual segmentation queries burden engineering. PulseEngine eliminates these bottlenecks by coupling an ACID Transactional Outbox pattern with two-lane priority Celery/Redis workers, a 24-hour atomic idempotency guard, and an AST-based dynamic JSON-to-SQL segment compiler.",
+      "Modern applications struggle with notification infrastructure: marketing broadcasts cause head-of-line blocking delaying critical OTPs, dual-write operations cause data loss during broker hiccups, and manual segmentation queries burden engineering. PulseEngine eliminates these bottlenecks by coupling an ACID Transactional Outbox pattern with two-lane priority Redis workers, a 24-hour atomic idempotency guard, and an AST-based dynamic JSON-to-SQL segment compiler.",
     highlights: [
       "ACID Transactional Outbox eliminating dual-write broker data loss in PostgreSQL 16",
       "Two-lane priority worker isolation preventing marketing broadcasts from delaying OTPs/alerts",
       "Redis Lua token-bucket rate limiter with atomic 24-hour idempotency locking",
       "Dynamic AST parser compiling arbitrary nested JSON logic directly to parameterized SQL",
-      "Live Vercel analytics dashboard with real-time SSE metrics and chaos engineering simulator",
+      "Next.js dashboard on Vercel with live metrics over SSE and a provider outage simulator",
     ],
     architecturePoints: [
       {
         title: "1. ACID Transactional Outbox Pattern",
         description:
           "Rather than publishing notifications directly to message queues inside HTTP route handlers (which risks broker disconnection data loss), PulseEngine commits notifications and outbox_events within a single atomic PostgreSQL transaction. Dedicated relay workers poll outbox events using 'SELECT ... FOR UPDATE SKIP LOCKED' before streaming to Redis broker lanes.",
-        codeSnippet: `async def commit_notification_with_outbox(session, notification_data, payload):\n    async with session.begin():\n        notif = Notification(**notification_data)\n        session.add(notif)\n        await session.flush()\n        outbox = OutboxEvent(\n            aggregate_id=notif.id,\n            event_type="notification.dispatched",\n            payload=payload,\n            priority=notif.priority,\n        )\n        session.add(outbox)`,
+        codeSnippet: `query = (\n    select(OutboxEvent)\n    .where(OutboxEvent.status == "PENDING")\n    .order_by(OutboxEvent.created_at.asc())\n    .limit(settings.OUTBOX_BATCH_SIZE)\n    .with_for_update(skip_locked=True)\n)\nevents = (await session.execute(query)).scalars().all()\n\nfor event in events:\n    lane = "queue:critical" if event.priority_lane == "CRITICAL" else "queue:bulk"\n    pipe.rpush(lane, json.dumps(event.payload))`,
       },
       {
         title: "2. Two-Lane Priority Worker Queue Isolation",
         description:
-          "To completely eliminate Head-of-Line blocking, PulseEngine routes tasks into isolated lanes: Lane 1 (Critical: OTPs, security alerts) with sub-100ms SLA, and Lane 2 (Bulk: marketing broadcasts, batch engagement) with asynchronous background throttling. Critical workers never poll the bulk queue, guaranteeing urgent communications arrive without queue lag.",
+          "To completely eliminate Head-of-Line blocking, PulseEngine routes tasks into isolated lanes: Lane 1 (Critical: OTPs, security alerts) with a p99 target under 500 ms, and Lane 2 (Bulk: marketing broadcasts, batch engagement) with asynchronous background throttling. Critical workers never poll the bulk queue, guaranteeing urgent communications arrive without queue lag.",
       },
       {
         title: "3. AST-Based Dynamic JSON-to-SQL Segment Resolver",
@@ -152,13 +153,13 @@ export const caseStudies: CaseStudy[] = [
       {
         title: "4. Chaos Simulation & Real-Time SSE Dashboard",
         description:
-          "The system includes built-in chaos endpoints simulating broker packet loss, worker failover, and rate-limit backpressure. A responsive Next.js 16 dashboard subscribes to Server-Sent Events (SSE) to render live delivery percentiles, queue depth, and chaos recovery in real time.",
+          "A built-in simulator adds delay, errors, and provider outages to show the circuit breaker opening and failed messages moving to a dead-letter queue. A Next.js 16 dashboard uses Server-Sent Events (SSE) to show latency, queue depth, and recovery live.",
       },
     ],
     benchmarks: [
-      { metric: "Critical OTP Dispatch Latency", value: "< 45 ms", detail: "High-priority queue isolated from background marketing blasts" },
-      { metric: "Idempotency TTL Window", value: "24 Hours", detail: "Zero duplicate dispatches across network timeouts and retries" },
-      { metric: "Delivery Guarantee", value: "ACID Guaranteed", detail: "Transactional outbox prevents data loss on broker failure" },
+      { metric: "Critical Lane Target", value: "p99 < 500 ms", detail: "Design target for OTPs and alerts, kept apart from bulk sends" },
+      { metric: "Idempotency TTL Window", value: "24 Hours", detail: "Repeated requests with the same key are not sent twice" },
+      { metric: "Bulk Lane", value: "Separate", detail: "Marketing sends have their own queue and worker" },
     ],
     githubUrl: "https://github.com/pattanayakpratik/PulseEngine",
     showcaseUrl: "https://pulse-engine-dashboard-ten.vercel.app",
