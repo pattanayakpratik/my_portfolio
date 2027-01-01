@@ -3,6 +3,7 @@ Unit tests for portfolio profile data integrity, content structure, and technica
 """
 
 import os
+import re
 import unittest
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -63,7 +64,8 @@ class TestProfileData(unittest.TestCase):
             "Dynamic PDF Generator",
             "Vibe Matcher",
             "Race AI Task Manager",
-            "Amazon Marketplace UI",
+            "QueryForge",
+            "PyOutbox",
         ]
         for repo_name in expected_repos:
             self.assertIn(
@@ -71,6 +73,14 @@ class TestProfileData(unittest.TestCase):
                 self.content,
                 f"Expected repository '{repo_name}' not found in profile.ts",
             )
+
+    def test_project_count_matches_stat(self):
+        """The project number on the home page must equal the projects listed."""
+        featured = self.content.split("export const featuredProjects", 1)[1]
+        listed = len(re.findall(r'^    repo: "', featured, re.M))
+        stat = re.search(r'value: "(\d+)", label: "GitHub projects"', self.content)
+        self.assertIsNotNone(stat)
+        self.assertEqual(int(stat.group(1)), listed)
 
     def test_skills_inventory(self):
         """Verify core backend, AI, and systems engineering skills."""
@@ -98,14 +108,14 @@ class TestProfileData(unittest.TestCase):
     def test_experience_timeline(self):
         """Verify professional work experience at Dirtcube Interactive and freelance."""
         self.assertIn("Dirtcube Interactive", self.content)
-        self.assertIn("Backend Engineer", self.content)
+        self.assertIn("Junior Software Developer", self.content)
         self.assertIn("Self-Employed / Freelance", self.content)
 
     def test_education_and_certifications(self):
         """Verify academic background and professional certifications."""
         self.assertIn("B.Sc. Information Technology", self.content)
         self.assertIn("CGPI 8.65", self.content)
-        self.assertIn("AWS Certified", self.content)
+        self.assertIn("AWS Training & Certification", self.content)
         self.assertIn("Python for Data Science", self.content)
 
 
