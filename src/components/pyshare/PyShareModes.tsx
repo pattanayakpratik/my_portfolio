@@ -21,7 +21,7 @@ export default function PyShareModes({ modes }: PyShareModesProps) {
             key={mode.title}
             className={`p-6 md:p-8 rounded-2xl border transition-all duration-300 flex flex-col justify-between ${
               mode.isPrimary
-                ? "border-[var(--sec)]/50 bg-gradient-to-b from-[var(--component-bg)] to-[var(--card-bg)] shadow-lg"
+                ? "border-sec/50 bg-gradient-to-b from-[var(--component-bg)] to-[var(--card-bg)] shadow-lg"
                 : "border-[var(--white-icon-tr)] bg-[var(--card-bg)]"
             }`}
           >
@@ -29,9 +29,9 @@ export default function PyShareModes({ modes }: PyShareModesProps) {
               <div className="flex items-center justify-between gap-3 mb-4">
                 <span className="size-12 rounded-xl bg-[var(--component-bg)] border border-[var(--white-icon-tr)] flex items-center justify-center">
                   {mode.icon === "web" || mode.icon === "🌐" ? (
-                    <Globe className="size-6 text-purple-400" />
+                    <Globe className="size-6 text-purple-700 dark:text-purple-400" />
                   ) : (
-                    <Laptop className="size-6 text-emerald-400" />
+                    <Laptop className="size-6 text-emerald-800 dark:text-emerald-400" />
                   )}
                 </span>
                 <span
