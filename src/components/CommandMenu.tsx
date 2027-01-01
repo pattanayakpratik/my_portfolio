@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { profile } from "@/data/profile";
+import { profile, pyshareLinks, PYSHARE_VERSION } from "@/data/profile";
 import { showToast } from "./Toast";
 
 interface CommandItem {
@@ -10,7 +10,6 @@ interface CommandItem {
   title: string;
   subtitle?: string;
   icon: React.ReactNode;
-  shortcut?: string;
   action: () => void;
 }
 
@@ -33,6 +32,9 @@ export default function CommandMenu() {
       const el = document.getElementById(id);
       if (el) {
         el.scrollIntoView({ behavior: "smooth" });
+      } else {
+        // Sections only exist on the home page
+        window.location.href = `/#${id}`;
       }
     }, 150);
   };
@@ -70,7 +72,6 @@ export default function CommandMenu() {
           <path d="M12 2L2 9.5V21C2 21.55 2.45 22 3 22H9V15H15V22H21C21.55 22 22 21.55 22 21V9.5L12 2Z" />
         </svg>
       ),
-      shortcut: "H",
       action: () => scrollTo("home"),
     },
     {
@@ -83,7 +84,6 @@ export default function CommandMenu() {
           <path d="M3 3H21C21.55 3 22 3.45 22 4V20C22 20.55 21.55 22 21 22H3C2.45 22 2 21.55 2 20V4C2 3.45 2.45 3 3 3ZM4 5V19H20V5H4ZM6 8L10 12L6 16L7.41 17.41L12.83 12L7.41 6.59L6 8ZM11 15H17V17H11V15Z" />
         </svg>
       ),
-      shortcut: "S",
       action: () => scrollTo("skills"),
     },
     {
@@ -96,7 +96,6 @@ export default function CommandMenu() {
           <path d="M20 6H16V4C16 2.9 15.1 2 14 2H10C8.9 2 8 2.9 8 4V6H4C2.9 6 2 6.9 2 8V19C2 20.1 2.9 21 4 21H20C21.1 21 22 20.1 22 19V8C22 6.9 21.1 6 20 6ZM10 4H14V6H10V4ZM20 19H4V8H20V19Z" />
         </svg>
       ),
-      shortcut: "E",
       action: () => scrollTo("experience"),
     },
     {
@@ -109,7 +108,6 @@ export default function CommandMenu() {
           <path d="M4 5V19H20V7H11.5858L9.58579 5H4ZM12.4142 5H21C21.5523 5 22 5.44772 22 6V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H10.4142L12.4142 5Z" />
         </svg>
       ),
-      shortcut: "P",
       action: () => scrollTo("projects"),
     },
     {
@@ -122,7 +120,6 @@ export default function CommandMenu() {
           <path d="M19 3H5C3.89543 3 3 3.89543 3 5V19C3 20.1046 3.89543 21 5 21H19C20.1046 21 21 20.1046 21 19V5C21 3.89543 20.1046 3 19 3ZM5 5H19V19H5V5ZM7 7H17V9H7V7ZM7 11H17V13H7V11ZM7 15H14V17H7V15Z" />
         </svg>
       ),
-      shortcut: "N",
       action: () => {
         setIsOpen(false);
         window.location.href = "/notes";
@@ -138,7 +135,6 @@ export default function CommandMenu() {
           <path d="M20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z" />
         </svg>
       ),
-      shortcut: "C",
       action: () => scrollTo("contact"),
     },
 
@@ -149,11 +145,10 @@ export default function CommandMenu() {
       title: "Launch PulseEngine Live Dashboard",
       subtitle: "High-throughput outbox notification infrastructure (Vercel)",
       icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-4 text-emerald-400">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-4">
           <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" />
         </svg>
       ),
-      shortcut: "1",
       action: () => {
         window.open("https://pulse-engine-dashboard-ten.vercel.app", "_blank");
         showToast("Opening PulseEngine Dashboard...", "zap");
@@ -166,11 +161,10 @@ export default function CommandMenu() {
       title: "Launch Smart Campus Attendance",
       subtitle: "Multi-tenant institutional attendance portal (Vercel)",
       icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-4 text-cyan-400">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-4">
           <path d="M19 3H5C3.89 3 3 3.89 3 5V19C3 20.1 3.89 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.89 20.1 3 19 3ZM19 19H5V8H19V19ZM7 10H9V12H7V10ZM11 10H13V12H11V10ZM15 10H17V12H15V10Z" />
         </svg>
       ),
-      shortcut: "2",
       action: () => {
         window.open("https://smartcampus-attendance.vercel.app", "_blank");
         showToast("Opening Smart Campus Attendance...", "mobile");
@@ -183,11 +177,10 @@ export default function CommandMenu() {
       title: "Launch PyShare Web P2P",
       subtitle: "Zero-install peer-to-peer file transfer (Vercel)",
       icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-4 text-purple-400">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-4">
           <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM11 7H13V9H11V7ZM11 11H13V17H11V11Z" />
         </svg>
       ),
-      shortcut: "3",
       action: () => {
         window.open("https://pyshare.vercel.app", "_blank");
         showToast("Opening PyShare Web P2P...", "globe");
@@ -197,16 +190,16 @@ export default function CommandMenu() {
     {
       id: "download-pyshare-setup",
       category: "Live Demos & Deployments",
-      title: "Download PyShare Setup Installer (v4.9.3)",
+      title: `Download PyShare Setup Installer (${PYSHARE_VERSION})`,
       subtitle: "Windows Program Files installer with desktop shortcuts",
       icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-4 text-emerald-400">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-4">
           <path d="M19 9H15V3H9V9H5L12 16L19 9ZM5 18V20H19V18H5Z" />
         </svg>
       ),
       action: () => {
-        window.open("https://github.com/pattanayakpratik/PyShare/releases/download/v4.9.3/PyShare-Setup-v4.9.3.exe", "_blank");
-        showToast("Downloading PyShare Setup Installer v4.9.3...", "download");
+        window.open(pyshareLinks.setup, "_blank");
+        showToast(`Downloading PyShare Setup Installer ${PYSHARE_VERSION}...`, "download");
         setIsOpen(false);
       },
     },
@@ -216,7 +209,7 @@ export default function CommandMenu() {
       title: "Download Smart Campus Android APK (v1.0.0)",
       subtitle: "Flutter cross-platform mobile client (.apk)",
       icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-4 text-green-400">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-4">
           <path d="M17.6 9.48L19.54 6.13C19.7 5.86 19.61 5.51 19.34 5.35C19.07 5.19 18.72 5.28 18.56 5.55L16.58 8.98C15.22 8.36 13.68 8 12 8C10.32 8 8.78 8.36 7.42 8.98L5.44 5.55C5.28 5.28 4.93 5.19 4.66 5.35C4.39 5.51 4.3 5.86 4.46 6.13L6.4 9.48C3.84 10.87 2.12 13.54 2 16.67H22C21.88 13.54 20.16 10.87 17.6 9.48ZM7.5 13.5C6.95 13.5 6.5 13.05 6.5 12.5C6.5 11.95 6.95 11.5 7.5 11.5C8.05 11.5 8.5 11.95 8.5 12.5C8.5 13.05 8.05 13.5 7.5 13.5ZM16.5 13.5C15.95 13.5 15.5 13.05 15.5 12.5C15.5 11.95 15.95 11.5 16.5 11.5C17.05 11.5 17.5 11.95 17.5 12.5C17.5 13.05 17.05 13.5 16.5 13.5Z" />
         </svg>
       ),
@@ -316,7 +309,6 @@ export default function CommandMenu() {
           <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
         </svg>
       ),
-      shortcut: "T",
       action: toggleTheme,
     },
   ];
@@ -353,17 +345,31 @@ export default function CommandMenu() {
     };
   }, [isOpen]);
 
-  // Focus input and reset selection when opened
+  // Focus input and reset selection when opened; give focus back when closed
   useEffect(() => {
-    if (isOpen) {
-      setSearch("");
-      setSelectedIndex(0);
-      setTimeout(() => inputRef.current?.focus(), 50);
-    }
+    if (!isOpen) return;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    setSearch("");
+    setSelectedIndex(0);
+    const timer = setTimeout(() => inputRef.current?.focus(), 50);
+    return () => {
+      clearTimeout(timer);
+      previouslyFocused?.focus({ preventScroll: true });
+    };
   }, [isOpen]);
+
+  // Keep the highlighted item visible while using the arrow keys
+  useEffect(() => {
+    listRef.current?.children[selectedIndex]?.scrollIntoView({ block: "nearest" });
+  }, [selectedIndex]);
 
   // Keyboard navigation within list
   const handleInputKeyDown = (e: React.KeyboardEvent) => {
+    // Arrow keys move through the list, so Tab stays inside the dialog
+    if (e.key === "Tab") {
+      e.preventDefault();
+      return;
+    }
     if (filteredItems.length === 0) return;
 
     if (e.key === "ArrowDown") {
@@ -390,7 +396,7 @@ export default function CommandMenu() {
       onClick={() => setIsOpen(false)}
     >
       <div
-        className="relative w-full max-w-xl rounded-2xl border border-[var(--card-border)] bg-[var(--card-bg)] text-[var(--white)] shadow-[var(--card-shadow)] backdrop-blur-2xl overflow-hidden transition-all duration-200"
+        className="relative w-full max-w-xl rounded-2xl border border-[var(--card-border)] bg-[var(--background)] text-[var(--white)] shadow-[var(--card-shadow)] overflow-hidden transition-all duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Header */}
@@ -418,6 +424,7 @@ export default function CommandMenu() {
             }}
             onKeyDown={handleInputKeyDown}
             placeholder="Type a command or search..."
+            aria-label="Search commands"
             className="w-full bg-transparent text-sm md:text-base outline-none text-[var(--white)] placeholder:text-[var(--white-icon)]"
           />
           <kbd className="hidden sm:inline-flex items-center px-2 py-0.5 text-[10px] font-semibold tracking-wide text-[var(--white-icon)] bg-[var(--container)] border border-[var(--white-icon-tr)] rounded-md">
@@ -454,7 +461,7 @@ export default function CommandMenu() {
                       onMouseEnter={() => setSelectedIndex(idx)}
                       className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-left text-sm transition-all duration-150 cursor-pointer ${
                         isSelected
-                          ? "bg-[var(--white-icon-tr)] text-[var(--white)] ring-1 ring-[var(--sec)]/40 shadow-sm"
+                          ? "bg-[var(--white-icon-tr)] text-[var(--white)] ring-1 ring-sec/40 shadow-sm"
                           : "text-[var(--white-icon)] hover:text-[var(--white)]"
                       }`}
                     >
@@ -479,12 +486,6 @@ export default function CommandMenu() {
                           )}
                         </div>
                       </div>
-
-                      {item.shortcut && (
-                        <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-[var(--white-icon)] bg-[var(--container)] border border-[var(--white-icon-tr)] rounded">
-                          {item.shortcut}
-                        </kbd>
-                      )}
                     </button>
                   </li>
                 );

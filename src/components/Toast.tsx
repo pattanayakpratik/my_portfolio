@@ -39,35 +39,35 @@ function renderToastIcon(icon?: string) {
       return <Copy className="size-3.5 text-[var(--sec)]" />;
     case "sun":
     case "☀️":
-      return <Sun className="size-3.5 text-amber-400" />;
+      return <Sun className="size-3.5 text-amber-700 dark:text-amber-400" />;
     case "moon":
     case "🌙":
-      return <Moon className="size-3.5 text-blue-400" />;
+      return <Moon className="size-3.5 text-blue-700 dark:text-blue-400" />;
     case "zap":
     case "⚡":
       return <Zap className="size-3.5 text-[var(--sec)]" />;
     case "mobile":
     case "phone":
     case "📱":
-      return <Smartphone className="size-3.5 text-emerald-400" />;
+      return <Smartphone className="size-3.5 text-emerald-700 dark:text-emerald-400" />;
     case "globe":
     case "🌐":
-      return <Globe className="size-3.5 text-purple-400" />;
+      return <Globe className="size-3.5 text-purple-700 dark:text-purple-400" />;
     case "download":
     case "save":
     case "💾":
-      return <Download className="size-3.5 text-emerald-400" />;
+      return <Download className="size-3.5 text-emerald-700 dark:text-emerald-400" />;
     case "file":
     case "pdf":
     case "📄":
-      return <FileText className="size-3.5 text-blue-400" />;
+      return <FileText className="size-3.5 text-blue-700 dark:text-blue-400" />;
     case "search":
     case "🔍":
       return <Search className="size-3.5 text-[var(--sec)]" />;
     case "warning":
     case "alert":
     case "⚠️":
-      return <AlertTriangle className="size-3.5 text-amber-400" />;
+      return <AlertTriangle className="size-3.5 text-amber-700 dark:text-amber-400" />;
     case "rotate":
     case "refresh":
     case "↺":
