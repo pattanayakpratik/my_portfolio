@@ -30,7 +30,7 @@
 
 ## 📌 Overview
 
-This repository powers **[pattanayakpratik.vercel.app](https://pattanayakpratik.vercel.app)** — an interactive portfolio engineered for **Pratik Pattanayak**, a Backend & AI Engineer and AWS-certified ML practitioner. 
+This repository powers **[pattanayakpratik.vercel.app](https://pattanayakpratik.vercel.app)** — an interactive portfolio engineered for **Pratik Pattanayak**, a Backend & AI Engineer working as a Junior Software Developer at Dirtcube Interactive. 
 
 Built with **Next.js 16 (App Router)**, **React 19**, and **Tailwind CSS**, the application incorporates modern design principles inspired by ColorOS 17 and iOS 18 Living Flow fluid glassmorphism, paired with zero-lag scrollspy navigation, dual light/dark themes, and complete automated testing coverage across both Node.js and Python.
 
@@ -56,17 +56,17 @@ Built with **Next.js 16 (App Router)**, **React 19**, and **Tailwind CSS**, the 
 
 ### 1. [PyShare Hub](https://pattanayakpratik.vercel.app/projects/pyshare) — Cross-Device File Transfer & Universal Clipboard
 * **Zero-Install WebRTC P2P**: Instant peer-to-peer browser file sharing at `pyshare.vercel.app` with zero cloud uploads or storage limits.
-* **Offline LAN Wi-Fi Engine**: 50–100 MB/s high-speed local transfer with multi-threaded streaming via pure Python sockets.
+* **Offline LAN Wi-Fi Engine**: 50–100 MB/s high-speed local transfer with HTTP streaming from a local Python server.
 * **Universal Clipboard**: Live text and URL sync across phones, laptops, and desktop machines on the same network.
 * **Standalone Windows Executable**: Bundled portable executable featuring an integrated Cloudflare Tunnel and HTTP 206 partial content streaming.
 
 ### 2. [Cypher AI](https://pattanayakpratik.vercel.app/projects/cypher) — Holographic F.R.I.D.A.Y. Desktop HUD
 * **Vector Arc Reactor Visualizer**: 4 reactive HUD telemetry states (`Standby`, `Listening`, `Processing`, `Speaking`).
-* **32-Band Audio Spectrum Equalizer**: Real-time FFT audio visualizer rendering live microphone frequencies at 60 FPS.
-* **Multi-Model Intelligence**: Natural language desktop system automation powered by Google Gemini 1.5 Flash.
+* **32-Band Voice Visualizer**: Animated bars that change with each assistant state.
+* **Multi-Model Intelligence**: Natural language desktop system automation powered by Google Gemini 2.5 Flash, with LLaMA 3.3 70B on Groq as backup.
 
-### 3. PulseEngine — Distributed Analytics & Transactional Outbox Pipeline
-* **High-Concurrency Stream**: Real-time event analytics stream handling simulated high-throughput event ingestion.
+### 3. PulseEngine — Distributed Notification Engine
+* **Priority Lanes**: Urgent messages and bulk campaigns use separate queues, so marketing sends never delay OTPs.
 * **Guaranteed Delivery**: Transactional Outbox pattern implemented with **FastAPI**, **Redis**, and **PostgreSQL** in Dockerized isolation.
 
 ---
