@@ -175,7 +175,7 @@ export default async function Image() {
                 fontWeight: 700,
               }}
             >
-              <span style={{ color: "#38BDF8" }}>☁</span> AWS Certified <span style={{ color: "#64748B", fontWeight: 500 }}>ML &amp; AI</span>
+              <span style={{ color: "#38BDF8" }}>☁</span> AWS Training <span style={{ color: "#64748B", fontWeight: 500 }}>ML &amp; AI</span>
             </div>
             <div
               style={{
@@ -191,7 +191,7 @@ export default async function Image() {
                 fontWeight: 700,
               }}
             >
-              <span style={{ color: "#F59E0B" }}>⚡</span> 15+ Repos <span style={{ color: "#64748B", fontWeight: 500 }}>Shipped</span>
+              <span style={{ color: "#F59E0B" }}>⚡</span> 15 Projects <span style={{ color: "#64748B", fontWeight: 500 }}>GitHub</span>
             </div>
           </div>
         </div>
@@ -306,7 +306,7 @@ export default async function Image() {
                 fontWeight: 700,
               }}
             >
-              🎙️ Gemini 1.5 Flash · Windows EXE
+              🎙️ Gemini 2.5 Flash · Windows EXE
             </div>
           </div>
 
@@ -345,7 +345,7 @@ export default async function Image() {
                 PulseEngine
               </div>
               <div style={{ fontSize: "13px", color: "#94A3B8", lineHeight: 1.35 }}>
-                Event-driven analytics stream pipeline with robust Transactional Outbox pattern.
+                Event-driven notification engine with a Transactional Outbox pattern.
               </div>
             </div>
             <div
